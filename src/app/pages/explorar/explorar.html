@@ -1,0 +1,238 @@
+<main class="lunavia-page">
+  <svg class="icon-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="lunavia-moon" viewBox="0 0 24 24">
+        <path
+          d="M20.9 13.2A9.1 9.1 0 0 1 10.8 3.1 9.2 9.2 0 1 0 20.9 13.2Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="lunavia-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3 12h18" />
+      </symbol>
+      <symbol id="lunavia-help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.5 9a2.5 2.5 0 1 1 4.2 1.8c-1.2.8-1.7 1.2-1.7 2.7M12 16.4v.2" />
+      </symbol>
+      <symbol id="lunavia-rocket" viewBox="0 0 24 24">
+        <path
+          d="M8.5 15.5c-1.8-.1-3.3 1.3-3.5 3.5 2.2-.2 3.6-1.7 3.5-3.5ZM9 15l-3-3 4-1c2-5 6-7 11-8-1 5-3 9-8 11l-1 4-3-3Z"
+        />
+        <circle cx="16" cy="8" r="1.5" />
+        <path d="m5 15-2 2m6 3-2 2" />
+      </symbol>
+      <symbol id="lunavia-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" /></symbol>
+      <symbol id="lunavia-reset" viewBox="0 0 24 24">
+        <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5M20 7l-2.4-1.6" />
+      </symbol>
+      <symbol id="lunavia-hand" viewBox="0 0 24 24">
+        <path
+          d="M8 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-3a1.5 1.5 0 0 1 3 0v6c0 5-3 7-7 7-2 0-3.5-1-5-3l-4-5a1.7 1.7 0 0 1 2.5-2L8 13Z"
+        />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand" aria-label="Lunavia">
+      <svg class="brand-icon" aria-hidden="true"><use href="#lunavia-moon" /></svg>
+      <span class="brand-name">LUNAVIA</span>
+    </div>
+    <nav
+      class="main-nav"
+      [attr.aria-label]="language === 'ES' ? 'Navegación principal' : 'Main navigation'"
+    >
+      <button class="nav-link active" aria-current="page" (click)="resetView()">
+        {{ language === 'ES' ? 'Explorar' : 'Explore' }}
+      </button>
+      <button
+        class="nav-link"
+        (click)="openFutureSection(language === 'ES' ? 'Analizar' : 'Analyze')"
+      >
+        {{ language === 'ES' ? 'Analizar' : 'Analyze' }}
+      </button>
+      <button
+        class="nav-link"
+        (click)="openFutureSection(language === 'ES' ? 'Comparar' : 'Compare')"
+      >
+        {{ language === 'ES' ? 'Comparar' : 'Compare' }}
+      </button>
+    </nav>
+    <div class="top-actions">
+      <button
+        class="language-btn"
+        (click)="toggleLanguage()"
+        [attr.aria-label]="language === 'ES' ? 'Cambiar a inglés' : 'Switch to Spanish'"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#lunavia-globe" /></svg>
+        {{ language }} <span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+      <span class="top-divider" aria-hidden="true"></span>
+      <button
+        class="help-btn"
+        (click)="helpOpen = !helpOpen"
+        [attr.aria-expanded]="helpOpen"
+        aria-controls="lunavia-help-panel"
+      >
+        <svg class="icon" aria-hidden="true"><use href="#lunavia-help" /></svg>
+        {{ language === 'ES' ? 'Ayuda' : 'Help' }}
+      </button>
+    </div>
+  </header>
+
+  <section class="space-stage" [class.is-focused]="moonFocused">
+    <div
+      #spaceViewport
+      class="space-viewport"
+      role="img"
+      [attr.aria-label]="
+        language === 'ES'
+          ? 'Escena 3D interactiva del Sol, la Tierra y la Luna'
+          : 'Interactive 3D scene of the Sun, Earth and Moon'
+      "
+    ></div>
+    <div class="scene-overlay" aria-hidden="true"></div>
+
+    <div class="loading-message" *ngIf="loading" role="status">
+      {{ language === 'ES' ? 'Preparando el universo 3D…' : 'Preparing the 3D universe…' }}
+    </div>
+
+    <div class="hero" *ngIf="!moonFocused">
+      <h1>
+        {{ language === 'ES' ? 'Explora el entorno lunar' : 'Explore the lunar environment' }}
+      </h1>
+      <p>
+        {{
+          language === 'ES'
+            ? 'Del sistema Sol–Tierra–Luna al polo sur lunar'
+            : 'From the Sun–Earth–Moon system to the lunar south pole'
+        }}
+      </p>
+      <button class="explore-button" (click)="exploreMoon()" [disabled]="loading || error3d">
+        <svg class="icon rocket-icon" aria-hidden="true"><use href="#lunavia-rocket" /></svg>
+        {{ language === 'ES' ? 'Explorar la Luna' : 'Explore the Moon' }}
+        <svg class="icon arrow-icon" aria-hidden="true"><use href="#lunavia-arrow" /></svg>
+      </button>
+    </div>
+
+    <div class="concept-badge">
+      <span class="yellow-dot" aria-hidden="true"></span
+      >{{ language === 'ES' ? 'Concepto de interfaz' : 'Interface concept' }}
+    </div>
+
+    <div class="interaction-hint" aria-hidden="true">
+      <svg class="icon" aria-hidden="true"><use href="#lunavia-hand" /></svg>
+      <span>{{ language === 'ES' ? 'Arrastra para girar' : 'Drag to rotate' }}</span
+      ><span class="hint-separator">·</span>
+      <span>{{ language === 'ES' ? 'Desplaza para acercar' : 'Scroll to zoom' }}</span>
+    </div>
+
+    <div
+      class="scene-controls"
+      role="group"
+      [attr.aria-label]="language === 'ES' ? 'Controles de la escena' : 'Scene controls'"
+    >
+      <button
+        class="pause-button"
+        (click)="togglePause()"
+        [disabled]="loading || error3d || moonFocused"
+        [attr.aria-pressed]="paused"
+      >
+        <span class="pause-icon" [class.is-paused]="paused" aria-hidden="true"></span>
+        {{ language === 'ES' ? (paused ? 'Reanudar' : 'Pausar') : paused ? 'Resume' : 'Pause' }}
+      </button>
+      <button class="reset-button" (click)="resetView()" [disabled]="loading || error3d">
+        <svg class="icon" aria-hidden="true"><use href="#lunavia-reset" /></svg>
+        {{ language === 'ES' ? 'Restablecer vista' : 'Reset view' }}
+      </button>
+      <span class="controls-divider" aria-hidden="true"></span>
+      <button
+        class="zoom-button"
+        (click)="zoom(1.16)"
+        [disabled]="loading || error3d"
+        [attr.aria-label]="language === 'ES' ? 'Alejar' : 'Zoom out'"
+      >
+        −
+      </button>
+      <button
+        class="zoom-button"
+        (click)="zoom(0.86)"
+        [disabled]="loading || error3d"
+        [attr.aria-label]="language === 'ES' ? 'Acercar' : 'Zoom in'"
+      >
+        +
+      </button>
+    </div>
+
+    <div class="scene-disclaimer">
+      <span>{{
+        language === 'ES'
+          ? 'Vista ilustrativa · Tamaños y distancias adaptados'
+          : 'Illustrative view · Adapted sizes and distances'
+      }}</span>
+      <span class="disclaimer-divider" aria-hidden="true"></span>
+      <span>{{ language === 'ES' ? 'Movimiento acelerado para la demo' : 'Motion accelerated for the demo' }}</span>
+    </div>
+
+    <aside
+      id="lunavia-help-panel"
+      class="help-panel"
+      *ngIf="helpOpen"
+      (keydown.escape)="helpOpen = false"
+    >
+      <h2>{{ language === 'ES' ? 'Controles de exploración' : 'Exploration controls' }}</h2>
+      <p>
+        {{
+          language === 'ES'
+            ? 'Arrastra para girar alrededor de la escena. Usa la rueda del mouse o los botones + y − para acercarte y alejarte.'
+            : 'Drag to rotate the scene. Use the mouse wheel or the + and − buttons to zoom.'
+        }}
+      </p>
+      <p>
+        {{
+          language === 'ES'
+            ? 'Pausa para observar los detalles y restablece la vista para regresar al encuadre inicial.'
+            : 'Pause to look at the details, and reset the view to return to the opening composition.'
+        }}
+      </p>
+      <button (click)="helpOpen = false">{{ language === 'ES' ? 'Cerrar' : 'Close' }}</button>
+    </aside>
+
+    <aside class="moon-panel" *ngIf="moonFocused">
+      <span class="panel-eyebrow">{{
+        language === 'ES' ? 'UNA MIRADA MÁS CERCA' : 'A CLOSER LOOK'
+      }}</span>
+      <h2>{{ language === 'ES' ? 'Exploración lunar' : 'Lunar exploration' }}</h2>
+      <p>
+        {{
+          language === 'ES'
+            ? 'Observa el relieve y los cráteres de la Luna. Arrastra para cambiar el ángulo y utiliza el zoom para acercarte.'
+            : 'Observe the Moon’s terrain and craters. Drag to change the angle and use zoom for a closer look.'
+        }}
+      </p>
+      <div class="moon-panel-actions">
+        <button type="button" (click)="resetView()">
+          {{ language === 'ES' ? '← Volver al sistema' : '← Back to the system' }}
+        </button>
+        <button type="button" class="continue-button" (click)="selectLunarSite()">
+          {{ language === 'ES' ? 'Seleccionar sitio →' : 'Select a site →' }}
+        </button>
+      </div>
+    </aside>
+
+    <div class="scene-notice" *ngIf="notice" role="status">{{ notice }}</div>
+    <div class="fallback" *ngIf="error3d" role="alert">
+      <h2>{{ language === 'ES' ? 'Vista 3D no disponible' : '3D view unavailable' }}</h2>
+      <p>
+        {{
+          language === 'ES'
+            ? 'Activa la aceleración gráfica del navegador y vuelve a cargar la página. Comprueba también que los archivos de texturas estén disponibles.'
+            : 'Enable your browser’s graphics acceleration and reload the page. Also check that the texture files are available.'
+        }}
+      </p>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,700 @@
+.lunavia-page {
+  height: 100dvh;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #030711;
+  color: #f7f8fc;
+}
+.lunavia-page .icon-definitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.lunavia-page .icon {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lunavia-page .topbar {
+  height: 60px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 34px 0 52px;
+  z-index: 20;
+  background: linear-gradient(105deg, #0b111a, #07101e 65%, #08111d);
+  border-bottom: 1px solid #9db2d033;
+}
+.lunavia-page .brand {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  flex-shrink: 0;
+  margin-right: 58px;
+}
+.lunavia-page .brand-icon {
+  width: 30px;
+  height: 33px;
+  color: #f6f5ef;
+}
+.lunavia-page .brand-name {
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+}
+.lunavia-page .main-nav {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+  gap: 14px;
+}
+.lunavia-page .nav-link {
+  padding: 0 24px;
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  color: #bac7dc;
+  font-size: 15px;
+}
+.lunavia-page .nav-link:hover {
+  color: #fff;
+  background: #ffffff06;
+}
+.lunavia-page .nav-link.active {
+  color: #ffda61;
+  background: #ffffff04;
+  border-bottom-color: #ffda61;
+  box-shadow: 0 6px 16px -10px #ffdc69;
+}
+.lunavia-page .top-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+.lunavia-page .language-btn,
+.lunavia-page .help-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #c9d5e8;
+  font-size: 14px;
+}
+.lunavia-page .chevron {
+  margin-left: 2px;
+  font-size: 19px;
+  line-height: 1;
+}
+.lunavia-page .top-divider {
+  height: 23px;
+  width: 1px;
+  background: #68758b;
+}
+.lunavia-page .space-stage {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  background: #02050c;
+}
+.lunavia-page .space-viewport {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  touch-action: none;
+}
+.lunavia-page .space-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lunavia-page .planet-label-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.lunavia-page .scene-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(#02061040, transparent 32%), linear-gradient(0deg, #02061045, transparent 24%);
+}
+.lunavia-page .hero {
+  position: absolute;
+  top: 45px;
+  left: 52px;
+  z-index: 5;
+  pointer-events: none;
+}
+.lunavia-page .hero h1 {
+  margin: 0;
+  color: #f8f8fa;
+  font-size: clamp(34px, 3.65vw, 58px);
+  font-weight: 650;
+  letter-spacing: -1.1px;
+  line-height: 1.15;
+  text-shadow: 0 3px 14px #0005;
+}
+.lunavia-page .hero p {
+  margin: 8px 0 23px;
+  color: #b4c3d9;
+  font-size: clamp(16px, 1.65vw, 26px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.05px;
+}
+.lunavia-page .explore-button {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 54px;
+  padding: 12px 26px;
+  border: 1px solid #9ef3ff55;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #65dbec, #56cee5);
+  color: #032331;
+  font-size: 20px;
+  font-weight: 650;
+  box-shadow: 0 6px 25px #23c8e322;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.lunavia-page .explore-button:hover {
+  background: #8ae8f5;
+  transform: translateY(-2px);
+}
+.lunavia-page .explore-button .rocket-icon {
+  width: 25px;
+  height: 25px;
+  stroke-width: 2;
+}
+.lunavia-page .explore-button .arrow-icon {
+  width: 26px;
+  height: 26px;
+  margin-left: 2px;
+}
+.lunavia-page .concept-badge {
+  position: absolute;
+  top: 18px;
+  right: 28px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 13px;
+  border: 1px solid #748dbb4a;
+  border-radius: 30px;
+  background: #081321a6;
+  color: #c7d2e4;
+  font-size: 13px;
+}
+.lunavia-page .yellow-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #ffd45b;
+  box-shadow: 0 0 8px #ffcf5b20;
+}
+.lunavia-page .planet-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  color: #c8d1e0;
+  font-size: 18px;
+  font-weight: 400;
+  text-shadow: 0 2px 8px #000;
+  pointer-events: none;
+}
+.lunavia-page .planet-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f8d263;
+  flex-shrink: 0;
+  transform: translateX(-3.5px);
+  margin-right: -3.5px;
+}
+.lunavia-page .planet-label.earth .planet-dot {
+  background: #9ee4ee;
+}
+.lunavia-page .is-focused .planet-label {
+  visibility: hidden;
+}
+.lunavia-page .interaction-hint {
+  position: absolute;
+  bottom: 36px;
+  left: 27px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 14px;
+  border: 1px solid #ffffff24;
+  border-radius: 30px;
+  background: #111720b8;
+  color: #e0e4ec;
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+}
+.lunavia-page .interaction-hint .icon {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.3;
+}
+.lunavia-page .hint-separator {
+  color: #c6cdd8;
+}
+.lunavia-page .scene-controls {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border: 1px solid #8ba3c13d;
+  border-radius: 18px;
+  background: linear-gradient(#101c2bad, #06101cde);
+  box-shadow:
+    inset 0 0 14px #8ca8c108,
+    0 5px 16px #0003;
+  backdrop-filter: blur(14px);
+}
+.lunavia-page .scene-controls button {
+  height: 34px;
+  border-radius: 9px;
+  color: #e1e8f4;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+.lunavia-page .pause-button {
+  gap: 13px;
+  min-width: 104px;
+  padding: 0 15px;
+  background: linear-gradient(#1d2c3bd4, #142332b0);
+  border: 1px solid #7897ba26;
+  border-radius: 25px !important;
+}
+.lunavia-page .pause-icon {
+  width: 11px;
+  height: 15px;
+  border-left: 3px solid currentColor;
+  border-right: 3px solid currentColor;
+}
+.lunavia-page .pause-icon.is-paused {
+  width: 0;
+  height: 0;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-left: 10px solid currentColor;
+  border-right: 0;
+}
+.lunavia-page .reset-button {
+  gap: 12px;
+  padding: 0 14px;
+  background: transparent;
+  border: 0;
+}
+.lunavia-page .reset-button .icon {
+  width: 23px;
+  height: 23px;
+}
+.lunavia-page .controls-divider {
+  height: 29px;
+  width: 1px;
+  margin: 0 12px 0 1px;
+  background: #65788e55;
+}
+.lunavia-page .zoom-button {
+  width: 43px;
+  background: #07111c88;
+  border: 1px solid #a5c6e03b;
+  font-size: 27px !important;
+  font-weight: 300;
+  line-height: 1;
+  box-shadow: 0 0 10px #819fc50a;
+}
+.lunavia-page .scene-controls button:hover {
+  background: #23364c;
+}
+.lunavia-page button:disabled {
+  cursor: default;
+  opacity: 0.5;
+  transform: none;
+}
+.lunavia-page .scene-disclaimer {
+  position: absolute;
+  right: 43px;
+  bottom: 42px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: #adb9cc;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.lunavia-page .disclaimer-divider {
+  height: 18px;
+  width: 1px;
+  background: #69809e7d;
+}
+.lunavia-page .help-panel,
+.lunavia-page .moon-panel {
+  position: absolute;
+  z-index: 12;
+  padding: 25px;
+  border: 1px solid #6d98be4d;
+  border-radius: 16px;
+  background: #081423ed;
+  box-shadow: 0 16px 40px #0006;
+  backdrop-filter: blur(16px);
+}
+.lunavia-page .help-panel {
+  right: 30px;
+  top: 67px;
+  width: min(350px, 90%);
+}
+.lunavia-page .moon-panel {
+  left: 52px;
+  top: 55px;
+  width: min(350px, 85%);
+}
+.lunavia-page .help-panel h2,
+.lunavia-page .moon-panel h2 {
+  font-size: 23px;
+  font-weight: 550;
+  margin: 0 0 15px;
+}
+.lunavia-page .help-panel p,
+.lunavia-page .moon-panel p,
+.lunavia-page .fallback p {
+  color: #b7c7da;
+  line-height: 1.7;
+  font-size: 14px;
+}
+.lunavia-page .help-panel button,
+.lunavia-page .moon-panel button {
+  padding: 10px 16px;
+  border: 1px solid #5b92ab66;
+  border-radius: 8px;
+  background: #153647;
+  color: #c8f3fb;
+  font-size: 13px;
+}
+.lunavia-page .moon-panel-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+.lunavia-page .moon-panel-actions > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 16px;
+  line-height: 1.35;
+}
+.lunavia-page .moon-panel .continue-button {
+  border-color: #54d8e8;
+  background: #5bd8e8;
+  color: #062431;
+  font-weight: 700;
+}
+.lunavia-page .panel-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #6bd5e7;
+}
+.lunavia-page .scene-notice {
+  position: absolute;
+  top: 68px;
+  right: 30px;
+  z-index: 9;
+  max-width: 320px;
+  padding: 14px 18px;
+  border: 1px solid #6d98be4d;
+  border-radius: 10px;
+  background: #0b1c2eee;
+  color: #d7e3f4;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.lunavia-page .loading-message,
+.lunavia-page .fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  max-width: 90%;
+  padding: 25px;
+  border: 1px solid #5c718f42;
+  border-radius: 14px;
+  background: #071221ed;
+  text-align: center;
+}
+.lunavia-page .fallback {
+  width: 390px;
+}
+@media (max-width: 1450px) {
+  .lunavia-page .scene-disclaimer span:last-child,
+  .lunavia-page .disclaimer-divider {
+    display: none;
+  }
+}
+@media (max-width: 1200px) {
+  .lunavia-page .interaction-hint,
+  .lunavia-page .scene-disclaimer {
+    display: none;
+  }
+  .lunavia-page .brand {
+    margin-right: 30px;
+  }
+  .lunavia-page .topbar {
+    padding-left: 30px;
+  }
+  .lunavia-page .hero {
+    left: 34px;
+  }
+  .lunavia-page .planet-label {
+    font-size: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .lunavia-page .topbar {
+    padding: 0 20px;
+  }
+  .lunavia-page .brand {
+    gap: 12px;
+    margin-right: 20px;
+  }
+  .lunavia-page .brand-name {
+    font-size: 18px;
+    letter-spacing: 2px;
+  }
+  .lunavia-page .main-nav {
+    gap: 0;
+  }
+  .lunavia-page .nav-link {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  .lunavia-page .top-actions {
+    gap: 12px;
+  }
+  .lunavia-page .help-btn {
+    font-size: 0;
+    gap: 0;
+  }
+  .lunavia-page .top-divider {
+    display: none;
+  }
+  .lunavia-page .hero {
+    top: 55px;
+    left: 28px;
+    max-width: 90%;
+  }
+  .lunavia-page .hero h1 {
+    font-size: 39px;
+  }
+  .lunavia-page .hero p {
+    font-size: 18px;
+  }
+  .lunavia-page .explore-button {
+    font-size: 17px;
+  }
+  .lunavia-page .moon-panel {
+    left: 28px;
+    top: 30px;
+    width: 280px;
+  }
+}
+@media (max-width: 600px) {
+  .lunavia-page .topbar {
+    height: 96px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 52px 44px;
+    padding: 0 18px;
+  }
+  .lunavia-page .brand {
+    margin: 0;
+    gap: 12px;
+  }
+  .lunavia-page .brand-icon {
+    width: 26px;
+    height: 29px;
+  }
+  .lunavia-page .brand-name {
+    font-size: 18px;
+  }
+  .lunavia-page .main-nav {
+    grid-column: 1/-1;
+    grid-row: 2;
+    justify-content: center;
+  }
+  .lunavia-page .nav-link {
+    padding: 0 22px;
+    font-size: 13px;
+  }
+  .lunavia-page .top-actions {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 20px;
+  }
+  .lunavia-page .language-btn .icon {
+    width: 19px;
+    height: 19px;
+  }
+  .lunavia-page .language-btn {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .lunavia-page .hero {
+    top: 58px;
+    left: 23px;
+    max-width: calc(100% - 46px);
+  }
+  .lunavia-page .hero h1 {
+    font-size: 34px;
+    letter-spacing: -0.8px;
+    max-width: 340px;
+  }
+  .lunavia-page .hero p {
+    font-size: 15px;
+    max-width: 300px;
+    margin-bottom: 18px;
+  }
+  .lunavia-page .explore-button {
+    font-size: 15px;
+    min-height: 47px;
+    padding: 10px 19px;
+    gap: 13px;
+  }
+  .lunavia-page .concept-badge {
+    top: 13px;
+    right: 17px;
+    font-size: 10px;
+    padding: 6px 10px;
+    gap: 7px;
+  }
+  .lunavia-page .yellow-dot {
+    width: 6px;
+    height: 6px;
+  }
+  .lunavia-page .scene-controls {
+    bottom: 23px;
+    gap: 7px;
+    padding: 8px;
+  }
+  .lunavia-page .scene-controls button {
+    font-size: 11px;
+    height: 33px;
+  }
+  .lunavia-page .pause-button {
+    min-width: 88px;
+    padding: 0 10px;
+    gap: 9px;
+  }
+  .lunavia-page .reset-button {
+    padding: 0 6px;
+    gap: 7px;
+  }
+  .lunavia-page .reset-button .icon {
+    width: 20px;
+    height: 20px;
+  }
+  .lunavia-page .controls-divider {
+    margin: 0 3px;
+  }
+  .lunavia-page .zoom-button {
+    width: 33px;
+  }
+  .lunavia-page .planet-label {
+    font-size: 13px;
+    gap: 7px;
+  }
+  .lunavia-page .moon-panel {
+    left: 23px;
+    top: 58px;
+    width: 230px;
+    padding: 18px;
+  }
+  .lunavia-page .moon-panel h2 {
+    font-size: 20px;
+  }
+  .lunavia-page .moon-panel p {
+    font-size: 12px;
+  }
+  .lunavia-page .help-panel {
+    right: 17px;
+    top: 55px;
+    padding: 20px;
+  }
+  .lunavia-page .scene-notice {
+    top: 55px;
+    right: 17px;
+    left: 17px;
+    max-width: none;
+  }
+}
+@media (max-height: 600px) and (min-width: 801px) {
+  .lunavia-page .hero {
+    top: 27px;
+  }
+  .lunavia-page .hero h1 {
+    font-size: 38px;
+  }
+  .lunavia-page .hero p {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+  .lunavia-page .explore-button {
+    min-height: 45px;
+    font-size: 16px;
+    padding: 8px 20px;
+  }
+  .lunavia-page .scene-controls {
+    bottom: 18px;
+  }
+  .lunavia-page .scene-disclaimer {
+    bottom: 25px;
+  }
+  .lunavia-page .interaction-hint {
+    bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lunavia-page button {
+    transition: none !important;
+  }
+}

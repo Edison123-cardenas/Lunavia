@@ -1,0 +1,52 @@
+:host { display: block; height: 100%; }
+.lunar-view { position: relative; isolation: isolate; width: 100%; height: 100%; overflow: hidden; background: #02060c; }
+.landscape { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.vignette { position: absolute; inset: 0; background: linear-gradient(180deg, #02071330, transparent 40%, transparent 80%, #03080f80); pointer-events: none; }
+.scene-caption { position: absolute; z-index: 5; top: 15px; left: 16px; padding: 5px 9px; border: 1px solid #879bb72b; border-radius: 5px; color: #c4cedd; background: #050c16a6; font-size: 11px; letter-spacing: .2px; }
+.margin-band { position: absolute; z-index: 1; left: 0; right: 0; background: linear-gradient(90deg, #edbd4b30, #edbd4b0d); }
+.margin-guide, .ideal-guide { position: absolute; z-index: 4; left: 0; right: 0; height: 0; }
+.margin-guide { border-top: 1px dashed #f3c767; }
+.ideal-guide { border-top: 1px dashed #d7e0ebc2; }
+.margin-guide > span, .ideal-guide > span { position: absolute; left: 38px; padding: 3px 7px; border-radius: 3px; background: #02070eb3; font-size: 11px; font-weight: 500; white-space: nowrap; text-shadow: 0 1px 4px #000; }
+.margin-guide > span { bottom: 6px; color: #ffda85; }
+.ideal-guide > span { top: 6px; color: #e2e7ef; }
+.margin-bracket { position: absolute; z-index: 4; left: 24px; width: 7px; border-top: 1px solid #f3cf82; border-bottom: 1px solid #d7e0eb; border-left: 1px solid #f3cf82; }
+.margin-bracket::before, .margin-bracket::after { content: ''; position: absolute; left: -3px; width: 4px; height: 4px; border-top: 1px solid #f3cf82; border-left: 1px solid #f3cf82; transform: rotate(45deg); }
+.margin-bracket::before { top: 1px; }
+.margin-bracket::after { bottom: 1px; transform: rotate(225deg); }
+.zero-margin { display: none; }
+.celestial-canvas { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.body-anchor { position: absolute; width: 0; height: 0; --body-radius: 22px; }
+.earth-anchor { --body-radius: 19px; }
+.solar-glow { position: absolute; z-index: 1; width: 170px; height: 170px; left: -85px; top: -85px; border-radius: 50%; background: radial-gradient(circle, #fff7b65c 0, #ffd45a33 22%, #ffbc3119 38%, #ffb12608 58%, transparent 72%); mix-blend-mode: screen; pointer-events: none; }
+.body-label { position: absolute; z-index: 5; bottom: calc(var(--body-radius) + 7px); left: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 3px 6px; width: max-content; max-width: 112px; padding: 4px 7px; transform: translateX(-50%); border: 1px solid #8b9bb31f; border-radius: 5px; background: #030a13c9; color: #dbe5f3; font-size: 11px; line-height: 1.3; text-shadow: 0 1px 3px #000; }
+.body-label strong { font-weight: 500; }
+.body-label > span { color: #d9bc77; font-variant-numeric: tabular-nums; }
+.earth-anchor .body-label > span { color: #97d0ef; }
+.body-label small { flex-basis: 100%; font-size: 9px; color: #c2ccda; white-space: nowrap; text-align: center; }
+.below-horizon .solar-glow { display: none; }
+.below-horizon .body-label { top: calc(var(--body-radius) + 7px); bottom: auto; border-style: dashed; border-color: #a4b4c54d; }
+.label-left .body-label { left: -10px; transform: none; }
+.label-right .body-label { left: 10px; transform: translateX(-100%); }
+.fallback-sphere { position: absolute; z-index: 2; left: calc(-1 * var(--body-radius)); top: calc(-1 * var(--body-radius)); width: calc(2 * var(--body-radius)); height: calc(2 * var(--body-radius)); border-radius: 50%; }
+.fallback-sphere { overflow: hidden; }
+.fallback-sphere img { width: 100%; height: 100%; object-fit: cover; }
+.fallback-sun { background: #ffdb75; box-shadow: 0 0 18px #ffcb5f7a, inset -5px -3px 9px #dc9a3530; }
+.fallback-earth { background: #2673a8; box-shadow: inset -12px -5px 12px #000d, inset 2px 1px 4px #a4e0ffcc, 0 0 5px #6dc7fa70; }
+.fallback-sphere.hidden { display: none; }
+.below-horizon .fallback-sphere { opacity: .25; }
+.azimuth-scale { position: absolute; z-index: 4; bottom: 26px; left: 0; right: 0; height: 14px; color: #e2e8f0; font-size: 10px; text-shadow: 0 1px 4px #000; }
+.azimuth-scale span { position: absolute; transform: translateX(-50%); }
+.azimuth-scale span::before { position: absolute; content: ''; top: -9px; left: 50%; height: 5px; border-left: 1px solid #c9d4e68c; }
+.scale-caption { position: absolute; z-index: 4; right: 15px; bottom: 8px; color: #c0cbdb; font-size: 10px; text-shadow: 0 1px 3px #000; }
+.empty-scene { position: absolute; z-index: 5; top: 35%; left: 15%; right: 15%; padding: 16px; border-radius: 7px; background: #060d19d9; color: #d2dceb; font-size: 12px; line-height: 1.6; text-align: center; }
+@media (max-width: 760px) {
+  .body-anchor { --body-radius: 17px; }
+  .earth-anchor { --body-radius: 15px; }
+  .solar-glow { width: 110px; height: 110px; left: -55px; top: -55px; }
+  .scene-caption { top: 12px; left: 12px; font-size: 10px; }
+  .margin-guide > span, .ideal-guide > span { left: 29px; font-size: 10px; }
+  .margin-bracket { left: 18px; }
+  .body-label { font-size: 10px; max-width: 88px; gap: 2px 4px; }
+  .body-label small { font-size: 8px; }
+}

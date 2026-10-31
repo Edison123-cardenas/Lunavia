@@ -1,0 +1,23 @@
+<header class="app-header">
+  <a class="brand" routerLink="/" aria-label="LUNAVIA, inicio">
+    <span class="moon-mark" aria-hidden="true"></span>
+    <span>LUNAVIA</span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <a routerLink="/sitios" routerLinkActive="active">Explorar</a>
+    <a routerLink="/analizar" routerLinkActive="active">Analizar</a>
+    <a routerLink="/comparar" routerLinkActive="active">Comparar</a>
+  </nav>
+  <div class="header-actions">
+    <span class="language">ES</span>
+    <button type="button" (click)="helpOpen = !helpOpen" [attr.aria-expanded]="helpOpen">
+      <span aria-hidden="true">?</span> Ayuda
+    </button>
+  </div>
+</header>
+
+<aside class="help-popover" *ngIf="helpOpen">
+  <strong>Cómo usar LUNAVIA</strong>
+  <p>Elige un sitio, configura un periodo y compara la visibilidad geométrica del Sol y la Tierra.</p>
+  <button type="button" (click)="helpOpen = false">Cerrar</button>
+</aside>

@@ -1,0 +1,35 @@
+/* You can add global styles to this file, and also import other style files */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../public/fonts/inter-latin-variable.woff2') format('woff2');
+}
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #050b18;
+  color: #f7f9ff;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid #67dff1;
+  outline-offset: 3px;
+}

@@ -1,0 +1,256 @@
+:host {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+.globe-stage {
+  height: 100%;
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  overflow: clip;
+}
+.globe-canvas {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  outline-offset: -4px;
+}
+.globe-canvas:focus-visible {
+  outline: 2px solid #66d9ee;
+}
+.globe-canvas ::ng-deep canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.globe-canvas ::ng-deep canvas:active {
+  cursor: grabbing;
+}
+.marker-leaders {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.marker-leaders line {
+  stroke: #8bd9e3;
+  stroke-width: 1;
+  opacity: 0.62;
+  visibility: hidden;
+}
+.marker-leaders circle {
+  fill: #66e7f3;
+  stroke: #072133;
+  stroke-width: 1;
+  visibility: hidden;
+}
+.globe-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 37px;
+  padding: 5px 13px 5px 6px;
+  border: 1px solid #85a4c146;
+  border-radius: 24px;
+  background: #071422eb;
+  color: #e8f1fc;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px #0004;
+  font-size: 12px;
+}
+.globe-marker:hover,
+.globe-marker.is-selected {
+  border-color: #5fd7e8;
+  background: #102638f2;
+  box-shadow: 0 0 22px #30c4df38;
+}
+.marker-dot {
+  width: 23px;
+  height: 23px;
+  border: 3px solid #62d9eb;
+  border-radius: 50%;
+  background: #062132;
+  box-shadow: inset 0 0 0 4px #06111c;
+  flex-shrink: 0;
+}
+.is-selected .marker-dot {
+  background: #7ce8f1;
+}
+.globe-marker strong {
+  font-size: 12px;
+  font-weight: 550;
+}
+.globe-tools {
+  position: absolute;
+  right: 7px;
+  top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+.globe-tools button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 37px;
+  padding: 8px 12px;
+  border: 1px solid #758fb34a;
+  border-radius: 7px;
+  background: #0a1626dc;
+  color: #d3e0f2;
+  font-size: 11px;
+  backdrop-filter: blur(10px);
+}
+.globe-tools button:hover {
+  border-color: #77cfe0;
+  background: #132d40;
+}
+.globe-tools button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.globe-tools svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.zoom-controls {
+  display: flex;
+  gap: 8px;
+}
+.zoom-controls button {
+  flex: 1;
+  font-size: 22px;
+  padding: 3px 10px;
+  line-height: 1;
+}
+.globe-compass {
+  position: absolute;
+  left: 7px;
+  bottom: 37px;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #8fa9c178;
+  border-radius: 50%;
+  color: #d0e0f2;
+  pointer-events: none;
+}
+.globe-compass span,
+.globe-compass small {
+  position: absolute;
+  font-size: 10px;
+}
+.globe-compass span {
+  top: -17px;
+}
+.globe-compass small {
+  bottom: -17px;
+}
+.globe-compass svg {
+  width: 30px;
+  height: 30px;
+  fill: #cce8f4;
+}
+.globe-caption {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+  color: #c1cede;
+  font-size: 11px;
+  text-shadow: 0 1px 8px #000;
+}
+.globe-caption small {
+  font-size: 10px;
+  color: #7e93ac;
+}
+.globe-status,
+.globe-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 17px 22px;
+  border: 1px solid #6585ad55;
+  border-radius: 12px;
+  background: #081522ed;
+  white-space: nowrap;
+  color: #c8dae9;
+  font-size: 13px;
+}
+.globe-error {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  white-space: normal;
+  min-width: 240px;
+  text-align: center;
+  line-height: 1.6;
+}
+@media (max-width: 650px) {
+  .globe-tools {
+    top: 0;
+    right: 0;
+  }
+  .globe-tools button {
+    min-height: 34px;
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+  .globe-tools svg {
+    width: 16px;
+    height: 16px;
+  }
+  .globe-caption {
+    font-size: 9px;
+    bottom: 2px;
+  }
+  .globe-caption small {
+    font-size: 8px;
+  }
+  .globe-compass {
+    width: 40px;
+    height: 40px;
+    left: 0;
+    bottom: 32px;
+  }
+  .globe-compass svg {
+    width: 24px;
+    height: 24px;
+  }
+  .globe-marker {
+    gap: 6px;
+    padding-right: 9px;
+    min-height: 33px;
+  }
+  .globe-marker strong {
+    font-size: 10px;
+  }
+  .marker-dot {
+    width: 20px;
+    height: 20px;
+  }
+}

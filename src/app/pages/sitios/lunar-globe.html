@@ -1,0 +1,69 @@
+<div class="globe-stage">
+  <div
+    #viewport
+    class="globe-canvas"
+    tabindex="0"
+    role="img"
+    aria-label="Luna tridimensional. Arrastra para girar o usa las flechas del teclado. Usa más y menos para acercar y alejar."
+    (keydown)="onKeydown($event)"
+  ></div>
+  <svg class="marker-leaders" aria-hidden="true">
+    <g *ngFor="let site of sites">
+      <line #leader />
+      <circle #anchor r="3" />
+    </g>
+  </svg>
+  <button
+    #marker
+    *ngFor="let site of sites"
+    type="button"
+    class="globe-marker"
+    [class.is-selected]="site.id === selectedId"
+    [attr.aria-label]="'Seleccionar ' + site.name"
+    [attr.aria-pressed]="site.id === selectedId"
+    (click)="choose(site.id)"
+  >
+    <span class="marker-dot" aria-hidden="true"></span><strong>{{ site.region }}</strong>
+  </button>
+  <div class="globe-tools" role="group" aria-label="Controles del globo lunar">
+    <button type="button" (click)="viewSouthPole()" [disabled]="loading || error">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="6" />
+        <path d="M12 2v5m0 10v5M2 12h5m10 0h5" /></svg
+      >Ver polo sur
+    </button>
+    <button type="button" (click)="resetView()" [disabled]="loading || error">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5" /></svg
+      >Restablecer vista
+    </button>
+    <div class="zoom-controls">
+      <button
+        type="button"
+        (click)="zoom(1.12)"
+        [disabled]="loading || error"
+        aria-label="Alejar Luna"
+      >
+        −</button
+      ><button
+        type="button"
+        (click)="zoom(0.9)"
+        [disabled]="loading || error"
+        aria-label="Acercar Luna"
+      >
+        +
+      </button>
+    </div>
+  </div>
+  <div class="globe-compass" aria-hidden="true">
+    <span>N</span><svg viewBox="0 0 36 36"><path d="m18 4 8 26-8-5-8 5Z" /></svg><small>S</small>
+  </div>
+  <div class="globe-caption">
+    <span>Arrastra para girar · Desplaza para acercar</span
+    ><small>Vista ilustrativa · Relieve realzado</small>
+  </div>
+  <div class="globe-status" *ngIf="loading" role="status">Preparando la Luna…</div>
+  <div class="globe-error" *ngIf="error" role="status">
+    <strong>La vista 3D no está disponible</strong
+    ><span>Puedes elegir una región en la lista inferior.</span>
+  </div>
+</div>

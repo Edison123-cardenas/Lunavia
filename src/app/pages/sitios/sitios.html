@@ -1,0 +1,99 @@
+<div class="sites-page">
+  <app-lunavia-header />
+  <main>
+    <section class="map-column" aria-labelledby="sites-heading">
+      <div class="heading">
+        <span class="breadcrumb">Explorar <span>/</span> Luna <span>/</span> Polo sur</span>
+        <h1 id="sites-heading">Selecciona un sitio lunar</h1>
+        <p>Explora el polo sur lunar y elige una región para analizar sus características.</p>
+      </div>
+      <app-lunar-globe [sites]="sites" [selectedId]="selectedId" (siteSelected)="select($event)" />
+      <div class="region-list" role="group" aria-label="Regiones lunares disponibles">
+        <button
+          *ngFor="let site of sites"
+          type="button"
+          [class.active]="site.id === selectedId"
+          [attr.aria-pressed]="site.id === selectedId"
+          (click)="select(site.id)"
+        >
+          <span class="region-indicator" aria-hidden="true"></span>
+          <span
+            ><small>{{ site.region }}</small
+            ><strong>{{ site.name }}</strong></span
+          >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+        </button>
+      </div>
+      <p class="map-note">
+        Regiones próximas al polo sur. Las etiquetas se separan para facilitar la selección.
+      </p>
+    </section>
+
+    <aside class="site-panel" aria-label="Detalles de la región seleccionada">
+      <div class="panel-heading" aria-live="polite">
+        <span class="eyebrow">REGIÓN SELECCIONADA</span>
+        <h2>{{ selected.name }}</h2>
+        <p class="site-code">{{ selected.region }}</p>
+      </div>
+      <figure class="site-preview" *ngIf="visual as image">
+        <img [src]="image.image" [alt]="image.alt" width="1100" height="700" />
+        <figcaption>
+          <span>{{ image.caption }}</span
+          ><a
+            [href]="image.sourceUrl"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Ver fuente de la imagen lunar"
+            >{{ image.credit }} ↗</a
+          >
+        </figcaption>
+      </figure>
+      <div class="site-details" tabindex="0" aria-label="Datos de la región">
+        <dl>
+          <div>
+            <dt>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+                <circle cx="12" cy="10" r="2.5" /></svg
+              >Coordenadas del centro ROI
+            </dt>
+            <dd>{{ selected.latitude }}°, {{ selected.longitude }}° E</dd>
+          </div>
+          <div>
+            <dt>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0" /></svg
+              >Fuente
+            </dt>
+            <dd>{{ selected.sourceLabel }}</dd>
+          </div>
+          <div>
+            <dt>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3h12v18H6zM9 7h6M9 11h6M9 15h4" /></svg
+              >Cobertura
+            </dt>
+            <dd>LDEM y pendiente a 5 m/píxel</dd>
+          </div>
+        </dl>
+        <p class="summary">{{ selected.summary }}</p>
+        <a class="product-link" [href]="selected.sourceUrl" target="_blank" rel="noreferrer"
+          >Abrir producto PGDA ↗</a
+        >
+        <p class="region-disclaimer">
+          Centro aproximado de la región publicada; no es un punto certificado de aterrizaje.
+        </p>
+      </div>
+      <div class="panel-actions">
+        <button class="primary" type="button" (click)="analyze()">
+          Analizar sitio <span aria-hidden="true">→</span>
+        </button>
+        <button class="secondary" type="button" (click)="addToComparison()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9m7 10V4m7 15V7" /></svg>Añadir
+          a comparación
+        </button>
+      </div>
+    </aside>
+  </main>
+</div>

@@ -1,0 +1,67 @@
+<div class="compare-page">
+  <app-lunavia-header />
+  <main>
+    <div class="heading">
+      <div><span class="eyebrow">COMPARACIÓN DE ESCENARIOS</span><h1>Compara dos regiones</h1><p>Observa cómo cambian las ventanas geométricas bajo el mismo periodo y margen.</p></div>
+      <div class="model"><strong>{{ data.providerLabel }}</strong><small>{{ data.providerStatus }}</small></div>
+    </div>
+
+    <section class="controls card" aria-label="Configuración de la comparación">
+      <label for="compare-start">Inicio<input id="compare-start" type="date" [(ngModel)]="start" /></label>
+      <label for="compare-end">Fin<input id="compare-end" type="date" [(ngModel)]="end" /></label>
+      <div class="margin-control">
+        <div class="margin-heading"><label for="compare-margin">Margen angular</label><output for="compare-margin">{{ margin | number:'1.0-1' }}<span>°</span></output></div>
+        <input id="compare-margin" class="margin-slider" type="range" min="0" max="5" step="0.5" [(ngModel)]="margin" [style.--margin-progress]="(margin / 5 * 100) + '%'" [attr.aria-valuetext]="margin + ' grados'" />
+        <div class="margin-ticks" aria-hidden="true"><span *ngFor="let mark of marginMarks" [class.selected]="margin == mark">{{ mark }}°</span></div>
+      </div>
+      <label for="compare-priority" class="priority-control">Prioridad de comparación<select id="compare-priority" [(ngModel)]="priority"><option *ngFor="let item of priorities" [value]="item.value">{{ item.label }}</option></select></label>
+      <button class="update-button" type="button" (click)="recalculate()">Actualizar comparación</button>
+      <p class="pending-note" *ngIf="hasPendingChanges" role="status">Hay cambios pendientes. Actualiza la comparación para aplicarlos a los resultados.</p>
+    </section>
+
+    <section class="scenarios" aria-label="Resultados por región">
+      <article class="scenario card" aria-labelledby="scenario-a-title">
+        <div class="scenario-heading"><div><span>ESCENARIO A</span><h2 id="scenario-a-title">{{ siteA.name }}</h2></div><span class="tag" aria-hidden="true">A</span></div>
+        <label for="site-a">Sitio A<select id="site-a" [ngModel]="siteAId" (ngModelChange)="selectSite('a', $event)"><option *ngFor="let site of sites" [value]="site.id">{{ site.name }}</option></select></label>
+        <p class="coordinates">{{ siteA.latitude }}°, {{ siteA.longitude }}° E · {{ siteA.region }}</p>
+        <ng-container *ngTemplateOutlet="metricRows; context: { $implicit: metricsA, side: 'a' }"></ng-container>
+      </article>
+      <article class="scenario card" aria-labelledby="scenario-b-title">
+        <div class="scenario-heading"><div><span>ESCENARIO B</span><h2 id="scenario-b-title">{{ siteB.name }}</h2></div><span class="tag blue" aria-hidden="true">B</span></div>
+        <label for="site-b">Sitio B<select id="site-b" [ngModel]="siteBId" (ngModelChange)="selectSite('b', $event)"><option *ngFor="let site of sites" [value]="site.id">{{ site.name }}</option></select></label>
+        <p class="coordinates">{{ siteB.latitude }}°, {{ siteB.longitude }}° E · {{ siteB.region }}</p>
+        <ng-container *ngTemplateOutlet="metricRows; context: { $implicit: metricsB, side: 'b' }"></ng-container>
+      </article>
+    </section>
+
+    <ng-template #metricRows let-metrics let-side="side">
+      <div class="metric" *ngFor="let row of rows" [attr.data-metric]="row.key" [class.best]="betterClass(row, side)" [class.priority-metric]="row.priority === priority" [class.solar]="row.tone === 'solar'" [class.terrestrial]="row.tone === 'terrestrial'" [class.joint]="row.tone === 'joint'">
+        <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" [ngSwitch]="row.icon">
+          <g *ngSwitchCase="'sun'"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g>
+          <g *ngSwitchCase="'sun-gap'"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" fill-opacity=".18" stroke="none" /><path d="M12 7v5l3 2" /></g>
+          <g *ngSwitchCase="'earth'"><circle cx="12" cy="12" r="9" /><ellipse cx="12" cy="12" rx="4" ry="9" /><path d="M3 12h18M5 6.5c4 2 10 2 14 0M5 17.5c4-2 10-2 14 0" /></g>
+          <g *ngSwitchCase="'earth-gap'"><circle cx="12" cy="12" r="8" /><path d="M4 12h16M12 4c-3 4-3 12 0 16M12 4c1.5 2 2.3 4.7 2.3 7M3 3l18 18" /></g>
+          <g *ngSwitchCase="'joint'"><circle cx="8" cy="12" r="5" /><circle cx="16" cy="12" r="5" /></g>
+        </svg></span>
+        <span class="metric-label">{{ row.label }}</span>
+        <div class="metric-result"><strong>{{ value(metrics, row.key) }} <small *ngIf="hasResults">h</small></strong><span class="metric-state" [class.is-equal]="isEqual(row)" [class.is-empty]="!betterClass(row, side) && !isEqual(row)">{{ isEqual(row) ? 'Igual' : 'Mejor' }}</span></div>
+        <span class="metric-difference" [class.advantage]="betterClass(row, side)">{{ differenceText(row, side) }}</span>
+      </div>
+    </ng-template>
+
+    <section class="decision card" aria-labelledby="decision-heading">
+      <div class="conclusion">
+        <span class="decision-mark" [class.blue]="decision.status === 'b'" [class.neutral]="decision.status === 'equal' || decision.status === 'no-data'" aria-hidden="true">{{ decisionMark }}</span>
+        <div><span class="decision-eyebrow">RESULTADO SEGÚN TU PRIORIDAD</span><h2 id="decision-heading">{{ decisionTitle }}</h2><p class="recommendation">{{ recommendation }}</p><p class="decision-limit">Esta comparación no evalúa seguridad de aterrizaje ni potencia eléctrica.</p></div>
+      </div>
+      <div class="export-action">
+        <button class="pdf-export" type="button" (click)="exportPdf()" [disabled]="!hasResults || exportingPdf" [attr.aria-busy]="exportingPdf">{{ exportingPdf ? 'Preparando PDF...' : 'Exportar resultados (.pdf)' }} <span aria-hidden="true">↓</span></button>
+        <button class="json-export" type="button" (click)="exportResults()" [disabled]="!hasResults">Exportar resultados (.json) <span aria-hidden="true">↓</span></button>
+        <span>PDF listo para compartir · JSON con los datos de A y B</span>
+        <p class="pdf-error" *ngIf="pdfError" role="alert">{{ pdfError }}</p>
+      </div>
+    </section>
+
+    <section class="sources"><strong>Fuentes y límites</strong><p>Las regiones y metadatos topográficos se inspiran en NASA GSFC PGDA/LOLA. Los resultados son ilustrativos para demostrar el flujo de la aplicación; la integración científica queda como tarea independiente del equipo.</p><a href="https://pgda.gsfc.nasa.gov/products/78" target="_blank" rel="noreferrer">PGDA Site products ↗</a></section>
+  </main>
+</div>

@@ -1,0 +1,23 @@
+:host { display: block; position: relative; z-index: 50; }
+.app-header { height: 68px; display: flex; align-items: center; gap: 52px; padding: 0 38px; background: linear-gradient(105deg, #09111e, #07101d 64%, #07121f); border-bottom: 1px solid #94abc42c; }
+.brand { display: flex; align-items: center; gap: 17px; color: #f7f8fb; text-decoration: none; font-size: 21px; font-weight: 540; letter-spacing: 4px; white-space: nowrap; }
+.moon-mark { width: 29px; height: 29px; display: block; border-radius: 50%; background: #ffd65d; box-shadow: inset 9px -2px 0 1px #09111e; transform: rotate(-18deg); }
+nav { align-self: stretch; display: flex; align-items: stretch; }
+nav a { display: flex; align-items: center; padding: 0 25px; color: #b9c6da; border-bottom: 3px solid transparent; text-decoration: none; font-size: 15px; }
+nav a:hover, nav a.active { color: #fff; background: #ffffff06; }
+nav a.active { color: #ffdb64; border-bottom-color: #ffdb64; }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 22px; color: #c7d2e5; }
+.language { padding-right: 22px; border-right: 1px solid #65758d66; }
+.header-actions button { border: 0; background: transparent; color: inherit; }
+.header-actions button span { display: inline-grid; width: 22px; height: 22px; margin-right: 7px; place-items: center; border: 1px solid #9db1ce; border-radius: 50%; }
+.help-popover { position: absolute; top: 76px; right: 28px; width: 330px; padding: 21px; border: 1px solid #6287ae66; border-radius: 13px; background: #0b1929f5; box-shadow: 0 20px 50px #0008; }
+.help-popover p { color: #b9c8db; line-height: 1.55; }
+.help-popover button { padding: 8px 13px; color: #d9f6fb; border: 1px solid #5fa1b966; border-radius: 7px; background: #15364a; }
+@media (max-width: 760px) {
+  .app-header { height: auto; min-height: 96px; display: grid; grid-template-columns: 1fr auto; gap: 0; padding: 10px 18px 0; }
+  nav { grid-column: 1 / -1; justify-content: center; }
+  nav a { padding: 0 18px 11px; }
+  .language { display: none; }
+  .header-actions button { font-size: 0; }
+  .header-actions button span { margin: 0; font-size: 13px; }
+}
