@@ -1,12 +1,12 @@
-# Fuentes de datos y ruta de integración
+# Fuentes de datos
 
 ## Fuentes que alimentan la aplicación
 
 ### JPL Horizons
 
-Uso previsto: azimut y elevación del Sol y la Tierra para un observador definido en la superficie lunar.
+Las series de [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/) incluyen azimut y elevación del Sol y la Tierra en ambos centros de región. La consulta usa el cuerpo 301, salida `OBSERVER` y la cantidad 4 según la [documentación de la API](https://ssd-api.jpl.nasa.gov/doc/horizons.html). Las respuestas originales y sus parámetros se conservan en `data-pipeline/raw/`.
 
-La consulta futura debe utilizar un observador por coordenadas sobre el cuerpo 301, salida `OBSERVER` y la cantidad de azimut/elevación. Esta implementación corresponde al integrante responsable de datos y no forma parte del demo visual actual.
+El observador se ubica a 1 m sobre el suelo en ambos sitios. Sus cotas sobre la esfera lunar son aproximadamente 1,938 km (Site01) y 1,733 km (Site04). Cada LDEM usa MOON_ME / DE421. Las nuevas cabeceras de Horizons confirman el marco lunar MEAN_ME, las coordenadas con longitud este y el radio de 1.737,4 km. DE441 aparece como fuente de las efemérides. Los perfiles y las series alineadas se publican juntos.
 
 Salida que espera la interfaz:
 
@@ -24,11 +24,11 @@ Salida que espera la interfaz:
 
 Uso actual: regiones Site01 Connecting Ridge y Site04 Shackleton Rim, sus nombres, límites ROI y enlaces de trazabilidad.
 
-Uso pendiente: leer el LDEM y calcular perfiles de horizonte por azimut. Los GeoTIFF son grandes; deben recortarse alrededor de cada observador durante la preparación, no descargarse en el navegador.
+Los LDEM de 5 m/píxel se usaron para preparar los perfiles de Site01 y Site04. La evidencia de las 360 direcciones y de los controles en QGIS está en `terrain/validation/`. Los GeoTIFF se procesan fuera del navegador con el generador en `terrain/`.
 
 ### PGDA 90 A New View of the Lunar South Pole
 
-Uso pendiente: mapa base, elevación, pendiente, incertidumbre y regiones en sombra permanente. Los productos están en proyección estereográfica polar sur y marco MOON_ME asociado a DE421.
+El LDEM regional de 20 m/píxel completa la cobertura del perfil fuera del recorte local. Los perfiles incluidos conservan el marco MOON_ME / DE421 y la proyección estereográfica polar sur.
 
 ### PGDA 69 Lunar Polar Illumination
 
@@ -48,7 +48,7 @@ Uso: modelos con atribución para elementos educativos opcionales. El globo luna
 
 ## Criterio científico del producto
 
-Un cuerpo es visible cuando la elevación de su centro supera el margen elegido. En modo de horizonte ideal, la condición es `elevación > margen`. En modo de terreno validado será `elevación > perfilDelHorizonte(azimut) + margen`.
+Un cuerpo es visible cuando la elevación de su centro supera el margen elegido. En modo de horizonte ideal, la condición es `elevación > margen`. En el modo Relieve LOLA se aplica `elevación > perfilDelHorizonte(azimut) + margen`.
 
 Los intervalos usan cada muestra como inicio del intervalo siguiente y no cuentan dos veces el extremo final. Los huecos deben representarse como datos ausentes y nunca como elevación cero.
 

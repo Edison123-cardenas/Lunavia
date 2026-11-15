@@ -1,8 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Input, NgZone, OnChanges, OnDestroy, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectorRef, Component, ElementRef, Input, NgZone, OnChanges, OnDestroy, SimpleChanges, ViewChild } from '@angular/core';
 import * as THREE from 'three';
-import { EphemerisSample } from '../../core/lunar-models';
-import { elevationTop, horizonPosition, IDEAL_HORIZON_PERCENT } from './horizon-projection';
+import type { VisibilitySample } from '../../core/lunar-models';
+import { elevationTop, horizonPosition, IDEAL_HORIZON_PERCENT, terrainOverlay } from './horizon-projection';
 
 /** Illustrative landscape; only the live angular positions affect the overlay. */
 @Component({
@@ -13,11 +13,13 @@ import { elevationTop, horizonPosition, IDEAL_HORIZON_PERCENT } from './horizon-
   styleUrl: './horizon-scene.css',
 })
 export class HorizonScene implements AfterViewInit, OnChanges, OnDestroy {
-  @Input() sample?: EphemerisSample;
+  @Input() sample?: VisibilitySample;
   @Input() marginDegrees = 0;
+  @Input() terrain?: readonly number[];
   @ViewChild('bodies', { static: true }) bodies!: ElementRef<HTMLDivElement>;
 
   readonly idealHorizon = IDEAL_HORIZON_PERCENT;
+  overlay?: ReturnType<typeof terrainOverlay>;
   readonly cardinalMarks = [
     { label: 'N', x: 6 }, { label: 'E', x: 28 }, { label: 'S', x: 50 },
     { label: 'O', x: 72 }, { label: 'N', x: 94 },
@@ -41,11 +43,14 @@ export class HorizonScene implements AfterViewInit, OnChanges, OnDestroy {
   constructor(private readonly zone: NgZone, private readonly cdr: ChangeDetectorRef) {}
 
   get marginTop(): number { return elevationTop(Number(this.marginDegrees)); }
-  get sunPosition() { return horizonPosition(this.sample?.sunAzimuth ?? 0, this.sample?.sunElevation ?? 0); }
-  get earthPosition() { return horizonPosition(this.sample?.earthAzimuth ?? 0, this.sample?.earthElevation ?? 0); }
+  get sunPosition() { return horizonPosition(this.sample?.sunAzimuth ?? 0, this.sample?.sunElevation ?? 0, this.overlay?.scale); }
+  get earthPosition() { return horizonPosition(this.sample?.earthAzimuth ?? 0, this.sample?.earthElevation ?? 0, this.overlay?.scale); }
   get description(): string {
     if (!this.sample) return 'Paisaje lunar ilustrativo. No hay datos para el periodo seleccionado.';
-    return `Paisaje lunar ilustrativo. Horizonte ideal de cero grados y margen elegido de ${this.marginDegrees} grados. Sol a ${this.sample.sunElevation.toFixed(1)} grados; Tierra a ${this.sample.earthElevation.toFixed(1)} grados. Los cuerpos bajo el horizonte se muestran atenuados como referencia.`;
+    const model = this.overlay ? 'Relieve LOLA' : 'Horizonte ideal de cero grados';
+    const sun = this.sample.sunVisible ? 'visible' : 'fuera del umbral';
+    const earth = this.sample.earthVisible ? 'visible' : 'fuera del umbral';
+    return `Paisaje lunar ilustrativo. ${model} con margen de ${this.marginDegrees} grados. Sol a ${this.sample.sunElevation.toFixed(1)} grados, ${sun}. Tierra a ${this.sample.earthElevation.toFixed(1)} grados, ${earth}.`;
   }
 
   ngAfterViewInit(): void {
@@ -59,7 +64,12 @@ export class HorizonScene implements AfterViewInit, OnChanges, OnDestroy {
     });
   }
 
-  ngOnChanges(): void { this.invalidate(); }
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['terrain'] || changes['marginDegrees']) {
+      this.overlay = this.terrain ? terrainOverlay(this.terrain, this.marginDegrees) : undefined;
+    }
+    this.invalidate();
+  }
 
   private async initialize(): Promise<void> {
     this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
@@ -178,8 +188,8 @@ export class HorizonScene implements AfterViewInit, OnChanges, OnDestroy {
       };
       place(this.sun, this.sunPosition);
       place(this.earth, this.earthPosition);
-      const sunOpacity = this.sample.sunElevation < 0 ? 0.22 : 1;
-      const earthOpacity = this.sample.earthElevation < 0 ? 0.4 : 1;
+      const sunOpacity = this.sample.sunVisible ? 1 : 0.22;
+      const earthOpacity = this.sample.earthVisible ? 1 : 0.4;
       this.sun.material.uniforms['opacity'].value = sunOpacity;
       this.earthSurface!.opacity = earthOpacity;
       this.clouds!.opacity = earthOpacity;

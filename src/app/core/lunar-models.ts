@@ -23,6 +23,35 @@ export interface EphemerisSample {
   earthElevation: number;
 }
 
+export interface EphemerisCoverage {
+  coverageStart: string;
+  coverageEnd: string;
+}
+
+export const ANALYSIS_STEP_MINUTES = 60;
+
+export type HorizonMode = 'ideal' | 'lola';
+
+export const HORIZON_LABELS: Record<HorizonMode, string> = {
+  ideal: 'Horizonte ideal',
+  lola: 'Relieve LOLA',
+};
+
+export interface TerrainHorizon {
+  siteId: string;
+  latitudeDeg: number;
+  longitudeEastDeg: number;
+  observerHeightAboveGroundM: number;
+  observerHeightAboveReferenceM: number;
+  frame: string;
+  lunarRadiusM: number;
+  azimuthConvention: string;
+  reachM: number;
+  stepM: number;
+  elevationDeg: readonly number[];
+  validated: boolean;
+}
+
 export interface AnalysisConfig {
   siteId: string;
   start: string;

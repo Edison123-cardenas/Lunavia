@@ -15,6 +15,15 @@
 .margin-bracket::before { top: 1px; }
 .margin-bracket::after { bottom: 1px; transform: rotate(225deg); }
 .zero-margin { display: none; }
+.terrain-overlay { position: absolute; inset: 0; height: 100%; width: 100%; z-index: 3; pointer-events: none; }
+.terrain-line, .terrain-limit { fill: none; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.terrain-line { stroke: #65d9ec; }
+.terrain-limit { stroke: #ffcf69; stroke-dasharray: 5 4; }
+.terrain-band { fill: #ffc65527; }
+.terrain-legend { position: absolute; z-index: 5; top: 15px; right: 16px; display: grid; gap: 4px; padding: 5px 8px; border: 1px solid #879bb74d; border-radius: 5px; background: #050c16e6; font-size: 11px; color: #92e8f7; }
+.terrain-legend span::before { display: inline-block; content: ''; width: 14px; margin-right: 6px; border-top: 2px solid currentColor; vertical-align: middle; }
+.terrain-legend .limit-key { color: #ffda85; }
+.terrain-legend .limit-key::before { border-top-style: dashed; }
 .celestial-canvas { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
 .body-anchor { position: absolute; width: 0; height: 0; --body-radius: 22px; }
 .earth-anchor { --body-radius: 19px; }

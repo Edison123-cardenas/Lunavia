@@ -1,5 +1,7 @@
 # Trabajo separado para cuatro integrantes
 
+Asignación original. Consulta el [estado de la integración](INTEGRACION.md) para ver qué se incorporó y qué queda pendiente.
+
 La aplicación ya tiene navegación, estado, pantallas, métricas, reproducción temporal, comparación y exportación. Las siguientes tareas pueden desarrollarse en paralelo sin rehacer el trabajo existente.
 
 ## Trabajo visual ya cubierto

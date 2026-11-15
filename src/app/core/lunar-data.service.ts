@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { AnalysisConfig, EphemerisSample, LunarSite } from './lunar-models';
+import type { AnalysisConfig, EphemerisCoverage, EphemerisSample, LunarSite, TerrainHorizon } from './lunar-models';
 
 const DAY_MS = 86_400_000;
 const SYNODIC_MONTH_DAYS = 29.530588;
@@ -15,15 +15,21 @@ function wrapDegrees(value: number): number {
 /**
  * Offline exploratory geometry provider.
  *
- * It keeps the complete application usable without network access and exposes
- * the same sample contract expected from a future JPL Horizons preprocessing
- * pipeline. It is intentionally labelled as an exploratory model in the UI:
- * it must not be presented as a Horizons result or operational prediction.
+ * Standalone model for educational use. The app uses a separate provider
+ * backed by the saved Horizons files.
  */
 @Injectable({ providedIn: 'root' })
 export class LunarDataService {
-  readonly providerLabel = 'Simulación educativa local';
-  readonly providerStatus = 'Datos ilustrativos para la demostración de interfaz';
+  readonly providerLabel: string = 'Simulación educativa local';
+  readonly providerStatus: string = 'Datos ilustrativos para la demostración de interfaz';
+
+  coverageFor(_siteIds: readonly string[]): EphemerisCoverage | undefined {
+    return undefined;
+  }
+
+  terrainFor(_siteId: string): TerrainHorizon | undefined {
+    return undefined;
+  }
 
   generate(site: LunarSite, config: AnalysisConfig): EphemerisSample[] {
     const start = new Date(`${config.start}T00:00:00Z`);
@@ -32,7 +38,9 @@ export class LunarDataService {
       return [];
     }
 
-    const stepMs = Math.max(10, config.stepMinutes) * 60_000;
+    if (!Number.isInteger(config.stepMinutes) || config.stepMinutes <= 0) return [];
+    const stepMs = config.stepMinutes * 60_000;
+    if ((end.getTime() - start.getTime()) % stepMs !== 0) return [];
     const samples: EphemerisSample[] = [];
     const epoch = Date.UTC(2026, 0, 1);
     const longitudePhase = (site.longitude * Math.PI) / 180;

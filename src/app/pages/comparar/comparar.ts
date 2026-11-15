@@ -1,7 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AnalysisConfig, ComparisonPriority, ScenarioMetrics } from '../../core/lunar-models';
+import {
+  ANALYSIS_STEP_MINUTES,
+  HORIZON_LABELS,
+  AnalysisConfig,
+  ComparisonPriority,
+  HorizonMode,
+  ScenarioMetrics,
+} from '../../core/lunar-models';
 import { LunarDataService } from '../../core/lunar-data.service';
 import { LUNAR_SITES, getLunarSite } from '../../core/lunar-sites';
 import { LunaviaStateService } from '../../core/lunavia-state.service';
@@ -21,6 +28,7 @@ export class Comparar {
   readonly sites = LUNAR_SITES;
   readonly rows = COMPARISON_ROWS;
   readonly marginMarks = [0, 1, 2, 3, 4, 5];
+  readonly horizonLabels = HORIZON_LABELS;
   readonly priorities: { value: ComparisonPriority; label: string }[] = [
     { value: 'earth-interruption', label: 'Menor tiempo sin ver la Tierra' },
     { value: 'sun-interruption', label: 'Menor tiempo sin ver el Sol' },
@@ -33,13 +41,14 @@ export class Comparar {
   start: string;
   end: string;
   margin: number;
+  horizonMode: HorizonMode;
   priority: ComparisonPriority = 'earth-interruption';
   metricsA: ScenarioMetrics;
   metricsB: ScenarioMetrics;
   exportingPdf = false;
   pdfError = '';
 
-  private appliedConfiguration!: Omit<AnalysisConfig, 'siteId'>;
+  private appliedConfiguration!: Omit<AnalysisConfig, 'siteId'> & { horizonMode: HorizonMode };
 
   constructor(readonly data: LunarDataService, private readonly state: LunaviaStateService, private readonly cdr: ChangeDetectorRef) {
     this.siteAId = state.selectedSiteId();
@@ -47,6 +56,7 @@ export class Comparar {
     this.start = state.startDate();
     this.end = state.endDate();
     this.margin = state.marginDegrees();
+    this.horizonMode = state.horizonMode();
     this.metricsA = this.emptyMetrics();
     this.metricsB = this.emptyMetrics();
     this.recalculate();
@@ -54,9 +64,16 @@ export class Comparar {
 
   get siteA() { return getLunarSite(this.siteAId); }
   get siteB() { return getLunarSite(this.siteBId); }
+  get coverage() { return this.data.coverageFor([this.siteA.id, this.siteB.id]); }
+  get hasTerrain() { return !!this.data.terrainFor(this.siteA.id) && !!this.data.terrainFor(this.siteB.id); }
+  get appliedHorizonMode(): HorizonMode { return this.appliedConfiguration.horizonMode; }
+  get stepMinutes(): number { return this.appliedConfiguration.stepMinutes; }
   get hasResults(): boolean { return this.metricsA.sampleCount > 1 && this.metricsB.sampleCount > 1; }
   get hasPendingChanges(): boolean {
-    return this.start !== this.appliedConfiguration.start || this.end !== this.appliedConfiguration.end || Number(this.margin) !== this.appliedConfiguration.marginDegrees;
+    return this.start !== this.appliedConfiguration.start ||
+      this.end !== this.appliedConfiguration.end ||
+      Number(this.margin) !== this.appliedConfiguration.marginDegrees ||
+      this.horizonMode !== this.appliedHorizonMode;
   }
   get priorityRow(): ComparisonRow { return this.rows.find(row => row.priority === this.priority) ?? this.rows[3]; }
   get decision() { return compareMetric(this.priorityRow, this.metricsA, this.metricsB); }
@@ -70,14 +87,24 @@ export class Comparar {
 
   recalculate(): void {
     if (this.siteAId === this.siteBId) this.siteBId = this.siteAId === 'site01' ? 'site04' : 'site01';
-    const base: Omit<AnalysisConfig, 'siteId'> = { start: this.start, end: this.end, stepMinutes: 60, marginDegrees: Number(this.margin) };
+    const base: Omit<AnalysisConfig, 'siteId'> = {
+      start: this.start, end: this.end, stepMinutes: ANALYSIS_STEP_MINUTES, marginDegrees: Number(this.margin),
+    };
     const configA: AnalysisConfig = { ...base, siteId: this.siteAId };
     const configB: AnalysisConfig = { ...base, siteId: this.siteBId };
-    this.metricsA = calculateMetrics(this.data.generate(this.siteA, configA), configA);
-    this.metricsB = calculateMetrics(this.data.generate(this.siteB, configB), configB);
-    this.appliedConfiguration = { ...base };
+    if (this.horizonMode === 'lola' && !this.hasTerrain) {
+      this.metricsA = this.emptyMetrics();
+      this.metricsB = this.emptyMetrics();
+    } else {
+      const horizonA = this.horizonMode === 'lola' ? this.data.terrainFor(this.siteA.id)?.elevationDeg : undefined;
+      const horizonB = this.horizonMode === 'lola' ? this.data.terrainFor(this.siteB.id)?.elevationDeg : undefined;
+      this.metricsA = calculateMetrics(this.data.generate(this.siteA, configA), configA, horizonA);
+      this.metricsB = calculateMetrics(this.data.generate(this.siteB, configB), configB, horizonB);
+    }
+    this.appliedConfiguration = { ...base, horizonMode: this.horizonMode };
     this.state.selectSite(this.siteAId); this.state.addComparisonSite(this.siteBId);
     this.state.startDate.set(this.start); this.state.endDate.set(this.end); this.state.marginDegrees.set(Number(this.margin));
+    this.state.horizonMode.set(this.appliedHorizonMode);
   }
 
   selectSite(side: 'a' | 'b', id: string): void {
@@ -90,7 +117,7 @@ export class Comparar {
   isEqual(row: ComparisonRow): boolean { return compareMetric(row, this.metricsA, this.metricsB).status === 'equal'; }
   differenceText(row: ComparisonRow, side: 'a' | 'b'): string {
     const result = compareMetric(row, this.metricsA, this.metricsB);
-    if (result.status === 'no-data') return 'Sin datos para comparar';
+    if (result.status === 'no-data') return '';
     if (result.status === 'equal') return 'Sin diferencia entre regiones';
     return result.status === side ? advantageText(row, result.difference) : '';
   }
@@ -124,7 +151,11 @@ export class Comparar {
       warning: this.data.providerStatus, configuration: { ...this.appliedConfiguration, priority: this.priority },
       scenarios: [{ site: { ...this.siteA }, metrics: { ...this.metricsA } }, { site: { ...this.siteB }, metrics: { ...this.metricsB } }],
       conclusion: this.recommendation,
-      sources: ['https://pgda.gsfc.nasa.gov/products/78', 'https://ssd.jpl.nasa.gov/horizons/'],
+      sources: [
+        'https://pgda.gsfc.nasa.gov/products/78',
+        'https://ssd.jpl.nasa.gov/horizons/',
+        ...(this.appliedHorizonMode === 'lola' ? ['https://pgda.gsfc.nasa.gov/products/90'] : []),
+      ],
     };
   }
 

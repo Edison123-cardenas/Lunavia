@@ -1,0 +1,88 @@
+{
+  "siteId": "site04",
+  "frame": "MOON_ME / DE421",
+  "lunarRadiusM": 1737400,
+  "observerGroundHeightM": 1731.6672707096063,
+  "observerHeightAboveReferenceM": 1732.6672707096063,
+  "checkedDirections": 360,
+  "comparisonMethod": "PyProj geodesics with Cartesian local east/north/up; GDAL elevation samples",
+  "maxNumericalDifferenceDeg": 1.4869338427203616e-08,
+  "qgisVersion": "3.40.6-Bratislava",
+  "controls": [
+    {
+      "azimuthDeg": 0,
+      "distanceM": 155.0,
+      "demX": -2818.8515565235834,
+      "demY": -6548.445896853611,
+      "surfaceHeightM": 1730.3462831814481,
+      "elevationQgisDeg": -0.8595911507546847,
+      "elevationProfileDeg": -0.8595911506004623,
+      "source": "Site04_final_adj_5mpp_surf.tif"
+    },
+    {
+      "azimuthDeg": 90,
+      "distanceM": 62.5,
+      "demX": -2814.9740415831084,
+      "demY": -6381.363746523598,
+      "surfaceHeightM": 1731.4396144729967,
+      "elevationQgisDeg": -1.1251977687196093,
+      "elevationProfileDeg": -1.1251977671265994,
+      "source": "Site04_final_adj_5mpp_surf.tif"
+    },
+    {
+      "azimuthDeg": 162,
+      "distanceM": 110.0,
+      "demX": -2747.4249081878534,
+      "demY": -6296.54349999453,
+      "surfaceHeightM": 1735.2185578837045,
+      "elevationQgisDeg": 1.3255145869755398,
+      "elevationProfileDeg": 1.325514587138095,
+      "source": "Site04_final_adj_5mpp_surf.tif"
+    },
+    {
+      "azimuthDeg": 180,
+      "distanceM": 265.0,
+      "demX": -2652.7891149282905,
+      "demY": -6162.667897380906,
+      "surfaceHeightM": 1736.044273026846,
+      "elevationQgisDeg": 0.7250062111633777,
+      "elevationProfileDeg": 0.7250062111589909,
+      "source": "Site04_final_adj_5mpp_surf.tif"
+    },
+    {
+      "azimuthDeg": 270,
+      "distanceM": 35477.5,
+      "demX": 29830.61471548695,
+      "demY": -20433.229868089074,
+      "surfaceHeightM": 1625.0002162986054,
+      "elevationQgisDeg": -0.7586931837886383,
+      "elevationProfileDeg": -0.7586931837885627,
+      "source": "LDEM_80S_20MPP_ADJ_180km.vrt"
+    }
+  ],
+  "reachM": 180000.0,
+  "stepM": 2.5,
+  "peaksAtBoundaryDeg": [],
+  "reachComparisons": [
+    {
+      "reachM": 20000.0,
+      "directionsChanged": 131,
+      "maxAbsoluteChangeDeg": 1.320061177908746
+    },
+    {
+      "reachM": 60000.0,
+      "directionsChanged": 42,
+      "maxAbsoluteChangeDeg": 0.5813544706010685
+    },
+    {
+      "reachM": 90000.0,
+      "directionsChanged": 33,
+      "maxAbsoluteChangeDeg": 0.41008744078489556
+    },
+    {
+      "reachM": 120000.0,
+      "directionsChanged": 7,
+      "maxAbsoluteChangeDeg": 0.20511252629963705
+    }
+  ]
+}

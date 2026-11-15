@@ -1,5 +1,7 @@
 # Exportación de resultados en PDF
 
+En la [versión integrada](INTEGRACION.md), el informe usa las métricas de las efemérides descargadas de Horizons, indica el modo aplicado e incluye los enlaces a sus fuentes.
+
 Se añade a **Comparar** el botón **Exportar resultados (.pdf)**. La descarga JSON existente se conserva como segunda opción.
 
 ## Diseño del informe
@@ -16,7 +18,7 @@ La fuente Inter de la aplicación se incorpora al documento mediante dos instanc
 ## Coherencia de los resultados
 
 - PDF y JSON usan el mismo estado calculado.
-- Si se editan fechas o margen sin pulsar **Actualizar comparación**, la exportación conserva los datos del último cálculo, tal como indica el aviso de cambios pendientes de la pantalla.
+- Si se editan fechas, margen o modo de horizonte sin pulsar **Actualizar comparación**, la exportación conserva los datos del último cálculo, tal como indica el aviso de cambios pendientes de la pantalla.
 - El informe captura los datos al pulsar el botón. Cambiar después un filtro, prioridad o región no altera una descarga que ya se está preparando.
 - Se contemplan ventajas de A o B, empates y valores de visibilidad de cero horas. Los periodos sin datos desactivan ambos botones.
 - Mientras se genera el informe se muestra **Preparando PDF...** y se evita iniciar dos descargas simultáneas.

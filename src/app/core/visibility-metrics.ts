@@ -1,3 +1,4 @@
+import { isAboveTerrain } from '../../../terrain/visibility';
 import {
   AnalysisConfig,
   EphemerisSample,
@@ -30,19 +31,25 @@ function longestHiddenRun(
 export function classifyVisibility(
   samples: readonly EphemerisSample[],
   marginDegrees: number,
+  horizon?: readonly number[],
 ): VisibilitySample[] {
   return samples.map((sample) => ({
     ...sample,
-    sunVisible: sample.sunElevation > marginDegrees,
-    earthVisible: sample.earthElevation > marginDegrees,
+    sunVisible: horizon
+      ? isAboveTerrain(sample.sunElevation, sample.sunAzimuth, horizon, marginDegrees)
+      : sample.sunElevation > marginDegrees,
+    earthVisible: horizon
+      ? isAboveTerrain(sample.earthElevation, sample.earthAzimuth, horizon, marginDegrees)
+      : sample.earthElevation > marginDegrees,
   }));
 }
 
 export function calculateMetrics(
   samples: readonly EphemerisSample[],
   config: Pick<AnalysisConfig, 'stepMinutes' | 'marginDegrees'>,
+  horizon?: readonly number[],
 ): ScenarioMetrics {
-  const visible = classifyVisibility(samples, config.marginDegrees);
+  const visible = classifyVisibility(samples, config.marginDegrees, horizon);
   const intervals = Math.max(visible.length - 1, 0);
   const stepHours = config.stepMinutes / 60;
   let sunIntervals = 0;

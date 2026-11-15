@@ -1,4 +1,5 @@
 import { Injectable, signal } from '@angular/core';
+import type { HorizonMode } from './lunar-models';
 
 @Injectable({ providedIn: 'root' })
 export class LunaviaStateService {
@@ -7,6 +8,7 @@ export class LunaviaStateService {
   readonly startDate = signal('2026-11-14');
   readonly endDate = signal('2026-12-14');
   readonly marginDegrees = signal(0);
+  readonly horizonMode = signal<HorizonMode>('ideal');
 
   selectSite(id: string): void {
     this.selectedSiteId.set(id);

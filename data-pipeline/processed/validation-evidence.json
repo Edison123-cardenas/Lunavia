@@ -1,0 +1,224 @@
+{
+  "generatedAtUtc": "2026-11-15T03:48:22.327Z",
+  "validationType": "integration parity with saved Horizons responses; NOT an independent astronomical validation",
+  "sites": {
+    "site01": {
+      "count": 4321,
+      "observerChecks": {
+        "sun": {
+          "poleEquator": "MEAN_ME",
+          "longitude": 222.13,
+          "latitude": -89.46,
+          "altitudeKm": 1.93773
+        },
+        "earth": {
+          "poleEquator": "MEAN_ME",
+          "longitude": 222.13,
+          "latitude": -89.46,
+          "altitudeKm": 1.93773
+        }
+      },
+      "verifiedRows": [
+        {
+          "index": 0,
+          "time": "2026-11-14T00:00:00.000Z",
+          "sunAzimuth": 264.4731,
+          "sunElevation": 1.504662,
+          "earthAzimuth": 136.612809,
+          "earthElevation": -5.040928,
+          "matchOriginal": true
+        },
+        {
+          "index": 480,
+          "time": "2026-11-17T08:00:00.000Z",
+          "sunAzimuth": 223.881897,
+          "sunElevation": 1.163359,
+          "earthAzimuth": 132.283094,
+          "earthElevation": -0.866867,
+          "matchOriginal": true
+        },
+        {
+          "index": 960,
+          "time": "2026-11-20T16:00:00.000Z",
+          "sunAzimuth": 183.367717,
+          "sunElevation": 1.00313,
+          "earthAzimuth": 130.721756,
+          "earthElevation": 3.637377,
+          "matchOriginal": true
+        },
+        {
+          "index": 1440,
+          "time": "2026-11-24T00:00:00.000Z",
+          "sunAzimuth": 142.918684,
+          "sunElevation": 1.093811,
+          "earthAzimuth": 134.304246,
+          "earthElevation": 5.873568,
+          "matchOriginal": true
+        },
+        {
+          "index": 1920,
+          "time": "2026-11-27T08:00:00.000Z",
+          "sunAzimuth": 102.484859,
+          "sunElevation": 1.380942,
+          "earthAzimuth": 140.615678,
+          "earthElevation": 3.595415,
+          "matchOriginal": true
+        },
+        {
+          "index": 2400,
+          "time": "2026-11-30T16:00:00.000Z",
+          "sunAzimuth": 61.999664,
+          "sunElevation": 1.725664,
+          "earthAzimuth": 144.382367,
+          "earthElevation": -1.531847,
+          "matchOriginal": true
+        },
+        {
+          "index": 2880,
+          "time": "2026-12-04T00:00:00.000Z",
+          "sunAzimuth": 21.43335,
+          "sunElevation": 1.960111,
+          "earthAzimuth": 144.337212,
+          "earthElevation": -5.842791,
+          "matchOriginal": true
+        },
+        {
+          "index": 3360,
+          "time": "2026-12-07T08:00:00.000Z",
+          "sunAzimuth": 340.805058,
+          "sunElevation": 1.955821,
+          "earthAzimuth": 141.904521,
+          "earthElevation": -7.258556,
+          "matchOriginal": true
+        },
+        {
+          "index": 3840,
+          "time": "2026-12-10T16:00:00.000Z",
+          "sunAzimuth": 300.160243,
+          "sunElevation": 1.694925,
+          "earthAzimuth": 138.005481,
+          "earthElevation": -5.461903,
+          "matchOriginal": true
+        },
+        {
+          "index": 4320,
+          "time": "2026-12-14T00:00:00.000Z",
+          "sunAzimuth": 259.54559,
+          "sunElevation": 1.287379,
+          "earthAzimuth": 133.425924,
+          "earthElevation": -1.441024,
+          "matchOriginal": true
+        }
+      ]
+    },
+    "site04": {
+      "count": 4321,
+      "observerChecks": {
+        "sun": {
+          "poleEquator": "MEAN_ME",
+          "longitude": 203.29,
+          "latitude": -89.77,
+          "altitudeKm": 1.73267
+        },
+        "earth": {
+          "poleEquator": "MEAN_ME",
+          "longitude": 203.29,
+          "latitude": -89.77,
+          "altitudeKm": 1.73267
+        }
+      },
+      "verifiedRows": [
+        {
+          "index": 0,
+          "time": "2026-11-14T00:00:00.000Z",
+          "sunAzimuth": 283.32128,
+          "sunElevation": 1.609611,
+          "earthAzimuth": 155.475119,
+          "earthElevation": -4.857692,
+          "matchOriginal": true
+        },
+        {
+          "index": 480,
+          "time": "2026-11-17T08:00:00.000Z",
+          "sunAzimuth": 242.725421,
+          "sunElevation": 1.447158,
+          "earthAzimuth": 151.12544,
+          "earthElevation": -0.704933,
+          "matchOriginal": true
+        },
+        {
+          "index": 960,
+          "time": "2026-11-20T16:00:00.000Z",
+          "sunAzimuth": 202.206242,
+          "sunElevation": 1.329258,
+          "earthAzimuth": 149.541056,
+          "earthElevation": 3.79139,
+          "matchOriginal": true
+        },
+        {
+          "index": 1440,
+          "time": "2026-11-24T00:00:00.000Z",
+          "sunAzimuth": 161.753019,
+          "sunElevation": 1.306159,
+          "earthAzimuth": 153.113032,
+          "earthElevation": 6.045589,
+          "matchOriginal": true
+        },
+        {
+          "index": 1920,
+          "time": "2026-11-27T08:00:00.000Z",
+          "sunAzimuth": 121.31654,
+          "sunElevation": 1.378082,
+          "earthAzimuth": 159.43714,
+          "earthElevation": 3.797466,
+          "matchOriginal": true
+        },
+        {
+          "index": 2400,
+          "time": "2026-11-30T16:00:00.000Z",
+          "sunAzimuth": 80.832261,
+          "sunElevation": 1.508747,
+          "earthAzimuth": 163.227026,
+          "earthElevation": -1.313062,
+          "matchOriginal": true
+        },
+        {
+          "index": 2880,
+          "time": "2026-12-04T00:00:00.000Z",
+          "sunAzimuth": 40.271473,
+          "sunElevation": 1.632938,
+          "earthAzimuth": 163.200674,
+          "earthElevation": -5.624234,
+          "matchOriginal": true
+        },
+        {
+          "index": 3360,
+          "time": "2026-12-07T08:00:00.000Z",
+          "sunAzimuth": 359.650294,
+          "sunElevation": 1.675829,
+          "earthAzimuth": 160.775341,
+          "earthElevation": -7.050731,
+          "matchOriginal": true
+        },
+        {
+          "index": 3840,
+          "time": "2026-12-10T16:00:00.000Z",
+          "sunAzimuth": 319.008977,
+          "sunElevation": 1.597177,
+          "earthAzimuth": 156.869409,
+          "earthElevation": -5.272033,
+          "matchOriginal": true
+        },
+        {
+          "index": 4320,
+          "time": "2026-12-14T00:00:00.000Z",
+          "sunAzimuth": 278.392413,
+          "sunElevation": 1.418887,
+          "earthAzimuth": 152.271099,
+          "earthElevation": -1.273371,
+          "matchOriginal": true
+        }
+      ]
+    }
+  }
+}

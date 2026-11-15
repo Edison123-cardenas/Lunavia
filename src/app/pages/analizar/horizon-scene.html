@@ -3,22 +3,36 @@
   <div class="vignette"></div>
   <span class="scene-caption">Vista ilustrativa</span>
 
-  <div class="margin-band" [style.top.%]="marginTop" [style.height.%]="idealHorizon - marginTop"></div>
-  @if (marginDegrees > 0) {
-    <div class="margin-guide" [style.top.%]="marginTop"><span>Margen elegido ({{ marginDegrees | number:'1.0-1' }}°)</span></div>
+  @if (overlay; as profile) {
+    <svg class="terrain-overlay" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      @if (marginDegrees > 0) {
+        <polygon class="terrain-band" [attr.points]="profile.band" />
+        <polyline class="terrain-limit" [attr.points]="profile.limit" />
+      }
+      <polyline class="terrain-line" [attr.points]="profile.terrain" />
+    </svg>
+    <div class="terrain-legend" aria-hidden="true">
+      <span>Perfil LOLA</span>
+      @if (marginDegrees > 0) { <span class="limit-key">Relieve + {{ marginDegrees | number:'1.0-1' }}°</span> }
+    </div>
+  } @else {
+    <div class="margin-band" [style.top.%]="marginTop" [style.height.%]="idealHorizon - marginTop"></div>
+    @if (marginDegrees > 0) {
+      <div class="margin-guide" [style.top.%]="marginTop"><span>Margen elegido ({{ marginDegrees | number:'1.0-1' }}°)</span></div>
+    }
+    <div class="margin-bracket" [class.zero-margin]="marginDegrees == 0" [style.top.%]="marginTop" [style.height.%]="idealHorizon - marginTop"></div>
   }
-  <div class="ideal-guide" [style.top.%]="idealHorizon"><span>{{ marginDegrees == 0 ? 'Horizonte ideal · margen 0°' : 'Horizonte ideal (0°)' }}</span></div>
-  <div class="margin-bracket" [class.zero-margin]="marginDegrees == 0" [style.top.%]="marginTop" [style.height.%]="idealHorizon - marginTop"></div>
+  <div class="ideal-guide" [style.top.%]="idealHorizon"><span>{{ !overlay && marginDegrees == 0 ? 'Horizonte ideal · margen 0°' : 'Horizonte ideal (0°)' }}</span></div>
 
   @if (sample) {
-    <div class="body-anchor sun-anchor" [class.below-horizon]="sample.sunElevation < 0" [class.label-left]="sunPosition.x < 15" [class.label-right]="sunPosition.x > 85" [style.left.%]="sunPosition.x" [style.top.%]="sunPosition.y">
+    <div class="body-anchor sun-anchor" [class.below-horizon]="!sample.sunVisible" [class.label-left]="sunPosition.x < 15" [class.label-right]="sunPosition.x > 85" [style.left.%]="sunPosition.x" [style.top.%]="sunPosition.y">
       <div class="solar-glow"></div>
       <div class="fallback-sphere fallback-sun" [class.hidden]="ready"><img src="textures/2k_sun.jpg" alt="" /></div>
-      <span class="body-label"><strong>Sol</strong><span>{{ sample.sunElevation | number:'1.1-1' }}°</span>@if (sample.sunElevation < 0) {<small>Bajo el horizonte</small>}</span>
+      <span class="body-label"><strong>Sol</strong><span>{{ sample.sunElevation | number:'1.1-1' }}°</span>@if (!sample.sunVisible) {<small>Fuera del umbral</small>}</span>
     </div>
-    <div class="body-anchor earth-anchor" [class.below-horizon]="sample.earthElevation < 0" [class.label-left]="earthPosition.x < 15" [class.label-right]="earthPosition.x > 85" [style.left.%]="earthPosition.x" [style.top.%]="earthPosition.y">
+    <div class="body-anchor earth-anchor" [class.below-horizon]="!sample.earthVisible" [class.label-left]="earthPosition.x < 15" [class.label-right]="earthPosition.x > 85" [style.left.%]="earthPosition.x" [style.top.%]="earthPosition.y">
       <div class="fallback-sphere fallback-earth" [class.hidden]="ready"><img src="textures/2k_earth_daymap.jpg" alt="" /></div>
-      <span class="body-label"><strong>Tierra</strong><span>{{ sample.earthElevation | number:'1.1-1' }}°</span>@if (sample.earthElevation < 0) {<small>Bajo el horizonte</small>}</span>
+      <span class="body-label"><strong>Tierra</strong><span>{{ sample.earthElevation | number:'1.1-1' }}°</span>@if (!sample.earthVisible) {<small>Fuera del umbral</small>}</span>
     </div>
   } @else {
     <p class="empty-scene">Selecciona un periodo válido para mostrar el análisis.</p>

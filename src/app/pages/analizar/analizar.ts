@@ -2,7 +2,15 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { AnalysisConfig, EphemerisSample, ScenarioMetrics, VisibilitySample } from '../../core/lunar-models';
+import {
+  ANALYSIS_STEP_MINUTES,
+  HORIZON_LABELS,
+  AnalysisConfig,
+  HorizonMode,
+  ScenarioMetrics,
+  TerrainHorizon,
+  VisibilitySample,
+} from '../../core/lunar-models';
 import { LunarDataService } from '../../core/lunar-data.service';
 import { LUNAR_SITES, getLunarSite } from '../../core/lunar-sites';
 import { LunaviaStateService } from '../../core/lunavia-state.service';
@@ -21,10 +29,15 @@ import { periodProgress } from './period-progress';
 export class Analizar implements OnDestroy {
   readonly sites = LUNAR_SITES;
   readonly marginMarks = [0, 1, 2, 3, 4, 5];
+  readonly horizonLabels = HORIZON_LABELS;
   readonly providerLabel: string;
   readonly providerStatus: string;
   config: AnalysisConfig;
-  samples: EphemerisSample[] = [];
+  horizonMode: HorizonMode;
+  appliedHorizonMode: HorizonMode = 'ideal';
+  appliedTerrain?: TerrainHorizon;
+  appliedMarginDegrees = 0;
+  samples: VisibilitySample[] = [];
   visibility: VisibilitySample[] = [];
   metrics: ScenarioMetrics = this.emptyMetrics();
   currentIndex = 0;
@@ -39,15 +52,18 @@ export class Analizar implements OnDestroy {
   ) {
     this.providerLabel = data.providerLabel;
     this.providerStatus = data.providerStatus;
+    this.horizonMode = state.horizonMode();
     this.config = {
       siteId: state.selectedSiteId(), start: state.startDate(), end: state.endDate(),
-      stepMinutes: 60, marginDegrees: state.marginDegrees(),
+      stepMinutes: ANALYSIS_STEP_MINUTES, marginDegrees: state.marginDegrees(),
     };
     this.recalculate();
   }
 
   get site() { return getLunarSite(this.config.siteId); }
-  get current(): EphemerisSample | undefined { return this.samples[this.currentIndex]; }
+  get coverage() { return this.data.coverageFor([this.site.id]); }
+  get hasTerrain() { return !!this.data.terrainFor(this.site.id); }
+  get current(): VisibilitySample | undefined { return this.samples[this.currentIndex]; }
   get progressLabel(): string {
     const progress = periodProgress(this.samples[0]?.time, this.samples[this.samples.length - 1]?.time, this.current?.time);
     return progress ? `Día ${progress.day} de ${progress.totalDays}` : 'Sin datos';
@@ -58,10 +74,18 @@ export class Analizar implements OnDestroy {
     this.state.selectSite(this.config.siteId);
     this.state.startDate.set(this.config.start);
     this.state.endDate.set(this.config.end);
-    this.state.marginDegrees.set(Number(this.config.marginDegrees));
-    this.samples = this.data.generate(this.site, this.config);
-    this.visibility = classifyVisibility(this.samples, Number(this.config.marginDegrees));
-    this.metrics = calculateMetrics(this.samples, this.config);
+    this.appliedMarginDegrees = Number(this.config.marginDegrees);
+    this.state.marginDegrees.set(this.appliedMarginDegrees);
+    this.appliedHorizonMode = this.horizonMode;
+    this.state.horizonMode.set(this.appliedHorizonMode);
+    this.appliedTerrain = this.appliedHorizonMode === 'lola' ? this.data.terrainFor(this.site.id) : undefined;
+    const horizon = this.appliedTerrain?.elevationDeg;
+    const observations = this.appliedHorizonMode === 'lola' && !horizon
+      ? []
+      : this.data.generate(this.site, this.config);
+    this.samples = classifyVisibility(observations, this.appliedMarginDegrees, horizon);
+    this.visibility = this.samples.slice(0, -1);
+    this.metrics = calculateMetrics(observations, this.config, horizon);
     this.currentIndex = Math.min(this.currentIndex, Math.max(this.samples.length - 1, 0));
   }
 

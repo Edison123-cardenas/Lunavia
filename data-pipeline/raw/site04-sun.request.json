@@ -1,0 +1,42 @@
+{
+  "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%2710%27&OBJ_DATA=%27NO%27&MAKE_EPHEM=%27YES%27&EPHEM_TYPE=%27OBSERVER%27&CENTER=%27coord%40301%27&COORD_TYPE=%27GEODETIC%27&SITE_COORD=%27203.29%2C-89.77%2C1.7326672707098596%27&START_TIME=%272026-11-14+00%3A00%27&STOP_TIME=%272026-12-14+00%3A00%27&STEP_SIZE=%2710+min%27&QUANTITIES=%274%27&CSV_FORMAT=%27YES%27&TIME_TYPE=%27UT%27&TIME_ZONE=%27%2B00%3A00%27&TIME_DIGITS=%27SECONDS%27&ANG_FORMAT=%27DEG%27&APPARENT=%27AIRLESS%27&ELEV_CUT=%27-90%27&SKIP_DAYLT=%27NO%27&CAL_FORMAT=%27CAL%27",
+  "params": {
+    "format": "text",
+    "COMMAND": "'10'",
+    "OBJ_DATA": "'NO'",
+    "MAKE_EPHEM": "'YES'",
+    "EPHEM_TYPE": "'OBSERVER'",
+    "CENTER": "'coord@301'",
+    "COORD_TYPE": "'GEODETIC'",
+    "SITE_COORD": "'203.29,-89.77,1.7326672707098596'",
+    "START_TIME": "'2026-11-14 00:00'",
+    "STOP_TIME": "'2026-12-14 00:00'",
+    "STEP_SIZE": "'10 min'",
+    "QUANTITIES": "'4'",
+    "CSV_FORMAT": "'YES'",
+    "TIME_TYPE": "'UT'",
+    "TIME_ZONE": "'+00:00'",
+    "TIME_DIGITS": "'SECONDS'",
+    "ANG_FORMAT": "'DEG'",
+    "APPARENT": "'AIRLESS'",
+    "ELEV_CUT": "'-90'",
+    "SKIP_DAYLT": "'NO'",
+    "CAL_FORMAT": "'CAL'"
+  },
+  "downloadedAtUtc": "2026-11-15T03:35:39.849Z",
+  "target": "10",
+  "observer": {
+    "siteId": "site04",
+    "latitudeDegrees": -89.77,
+    "longitudeEastDegrees": 203.29,
+    "observerFrame": "MOON_ME / DE421",
+    "observerLunarRadiusM": 1737400,
+    "observerAltitudeKmAboveReference": 1.7326672707098596
+  },
+  "header": {
+    "poleEquator": "MEAN_ME",
+    "longitude": 203.29,
+    "latitude": -89.77,
+    "altitudeKm": 1.73267
+  }
+}

@@ -9,22 +9,22 @@ El recorrido funcional incluye:
 - escena 3D Sol–Tierra–Luna con órbitas aceleradas, rotación propia, cámara, pausa, zoom y transición lunar;
 - corona solar volumétrica con plasma 3D deformable y bloom selectivo;
 - selector 3D de dos regiones documentadas por NASA GSFC PGDA/LOLA, con giro, zoom e imágenes de contexto diferentes;
-- configuración de sitio, periodo y margen angular;
+- configuración de sitio, periodo, margen angular y modelo de horizonte;
 - reproducción temporal de la posición del Sol y la Tierra;
 - cálculo de tiempo visible, mayor interrupción y ventana conjunta;
 - comparación de regiones con cinco prioridades posibles;
-- explicación determinista y exportación JSON;
+- explicación según la prioridad y exportación en PDF y JSON;
 - diseño adaptable a escritorio y dispositivos pequeños.
 
 ## Importante sobre los datos
 
 Las coordenadas de `Connecting Ridge` y `Shackleton Rim` se obtuvieron del centro aproximado de los límites de los shapefiles ROI publicados en el producto PGDA 78. No representan puntos certificados de aterrizaje.
 
-La aplicación incluye un `LunarDataService` offline para que todas las interacciones y métricas puedan ejecutarse sin conexión. Sus series son un **modelo geométrico exploratorio** y la interfaz lo identifica expresamente. No deben presentarse como resultados de JPL Horizons ni como predicciones operacionales.
+Analizar y Comparar usan efemérides de NASA/JPL Horizons incluidas en el proyecto. Cubren del 14/11/2026 al 14/12/2026 UTC para ambos sitios. La captura original tiene paso de 10 min y las pantallas calculan a 60 min. La app permite alternar entre el horizonte ideal y los perfiles LOLA verificados. Para ambos modos se usa un observador a 1 m sobre el terreno.
 
-El contrato `EphemerisSample` permite que el integrante responsable de datos sustituya más adelante el proveedor local sin rediseñar las pantallas. Esa integración no forma parte de la demo visual actual.
+Para copiar los archivos, reproducir los datos y probar la mejora, sigue la [guía de relieve LOLA](docs/GUIA_RELIEVE_LOLA.md).
 
-Consulta `docs/DATA_SOURCES.md` y `docs/TEAM_HANDOFF.md` antes de integrar datos científicos.
+Consulta [el estado de las tareas y la integración](docs/INTEGRACION.md) y [las fuentes de datos](docs/DATA_SOURCES.md).
 
 ## Corrección visual del Sol
 
@@ -40,7 +40,7 @@ La escena de análisis de horizonte incorpora un paisaje lunar ilustrativo, astr
 
 Los siete ajustes de lectura y distribución de esta pantalla están documentados en `docs/MEJORAS_DISENO_ANALISIS.md`: título compacto, margen graduado, indicadores jerarquizados, nombres claros, contador por días, rótulo unificado de 0° y textos más legibles.
 
-La pantalla Comparar incorpora filas A/B alineadas, diferencias en horas, colores consistentes, una conclusión numérica según la prioridad y exportación identificada como JSON. Consulta `docs/MEJORAS_COMPARACION.md`.
+La pantalla Comparar incorpora filas A/B alineadas, diferencias en horas, colores consistentes, una conclusión numérica según la prioridad y exportaciones identificadas como PDF y JSON. Consulta `docs/MEJORAS_COMPARACION.md`.
 
 También permite descargar un informe PDF de dos páginas con la identidad de LUNAVIA, tipografía incrustada y gráficos de comparación. Antes de ejecutar esta versión, instala las nuevas dependencias con `npm ci`. La guía está en `docs/EXPORTACION_PDF.md`.
 
@@ -58,6 +58,8 @@ Abrir `http://localhost:4200`.
 ```bash
 npm run build
 npm test -- --watch=false
+node --test data-pipeline/horizons-parser.test.mjs data-pipeline/horizons-observer.test.mjs
+node data-pipeline/verify-processed.mjs
 ```
 
 Las pruebas verifican que los intervalos no cuenten dos veces el extremo final y que aumentar el margen nunca incremente la visibilidad.
@@ -71,6 +73,10 @@ src/app/pages/sitios/         selección de región PGDA
 src/app/pages/analizar/       horizonte, controles, reproducción y resumen
 src/app/pages/comparar/       comparación, explicación y exportación
 src/app/shared/               cabecera y navegación compartidas
+data-pipeline/                descarga, respuestas, transformación y verificación
+public/data/horizons/         efemérides precargadas por la app
+terrain/                      generación, perfiles y comparación con el relieve
+docs/validacion/              evidencia y registro de pruebas
 ```
 
 ## Fuentes principales

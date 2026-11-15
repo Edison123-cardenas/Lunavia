@@ -3,7 +3,7 @@
   <main>
     <div class="heading">
       <div><span class="eyebrow">COMPARACIÓN DE ESCENARIOS</span><h1>Compara dos regiones</h1><p>Observa cómo cambian las ventanas geométricas bajo el mismo periodo y margen.</p></div>
-      <div class="model"><strong>{{ data.providerLabel }}</strong><small>{{ data.providerStatus }}</small></div>
+      <div class="model"><strong>{{ data.providerLabel }}</strong><small>{{ data.providerStatus }} · {{ horizonLabels[appliedHorizonMode] }}</small></div>
     </div>
 
     <section class="controls card" aria-label="Configuración de la comparación">
@@ -14,11 +14,33 @@
         <input id="compare-margin" class="margin-slider" type="range" min="0" max="5" step="0.5" [(ngModel)]="margin" [style.--margin-progress]="(margin / 5 * 100) + '%'" [attr.aria-valuetext]="margin + ' grados'" />
         <div class="margin-ticks" aria-hidden="true"><span *ngFor="let mark of marginMarks" [class.selected]="margin == mark">{{ mark }}°</span></div>
       </div>
+      <label for="compare-horizon-mode" class="horizon-control">Modelo de horizonte
+        <select id="compare-horizon-mode" [(ngModel)]="horizonMode">
+          <option value="ideal">{{ horizonLabels.ideal }}</option>
+          <option value="lola" [disabled]="!hasTerrain">{{ horizonLabels.lola }}</option>
+        </select>
+      </label>
       <label for="compare-priority" class="priority-control">Prioridad de comparación<select id="compare-priority" [(ngModel)]="priority"><option *ngFor="let item of priorities" [value]="item.value">{{ item.label }}</option></select></label>
       <button class="update-button" type="button" (click)="recalculate()">Actualizar comparación</button>
       <p class="pending-note" *ngIf="hasPendingChanges" role="status">Hay cambios pendientes. Actualiza la comparación para aplicarlos a los resultados.</p>
+      @if (!hasTerrain && appliedHorizonMode === 'ideal') {
+        <p class="pending-note">Relieve LOLA requiere perfiles y efemérides compatibles para ambos sitios.</p>
+      }
     </section>
 
+    @if (appliedHorizonMode === 'lola' && !hasTerrain) {
+      <p class="pending-note" role="alert">Relieve LOLA no disponible para ambos sitios. Selecciona Horizonte ideal y actualiza la comparación.</p>
+    } @else if (!hasResults) {
+      <p class="pending-note" role="alert">
+        Sin datos suficientes para comparar.
+        @if (coverage; as available) {
+          Elige un inicio anterior al fin, entre el {{ available.coverageStart | date:'dd/MM/yyyy':'UTC' }}
+          y el {{ available.coverageEnd | date:'dd/MM/yyyy':'UTC' }} (UTC).
+        } @else {
+          Las series cargadas no ofrecen un periodo común para los dos sitios.
+        }
+      </p>
+    }
     <section class="scenarios" aria-label="Resultados por región">
       <article class="scenario card" aria-labelledby="scenario-a-title">
         <div class="scenario-heading"><div><span>ESCENARIO A</span><h2 id="scenario-a-title">{{ siteA.name }}</h2></div><span class="tag" aria-hidden="true">A</span></div>
@@ -44,7 +66,7 @@
           <g *ngSwitchCase="'joint'"><circle cx="8" cy="12" r="5" /><circle cx="16" cy="12" r="5" /></g>
         </svg></span>
         <span class="metric-label">{{ row.label }}</span>
-        <div class="metric-result"><strong>{{ value(metrics, row.key) }} <small *ngIf="hasResults">h</small></strong><span class="metric-state" [class.is-equal]="isEqual(row)" [class.is-empty]="!betterClass(row, side) && !isEqual(row)">{{ isEqual(row) ? 'Igual' : 'Mejor' }}</span></div>
+        <div class="metric-result"><strong>{{ value(metrics, row.key) }} <small *ngIf="hasResults">h</small></strong><span *ngIf="hasResults" class="metric-state" [class.is-equal]="isEqual(row)" [class.is-empty]="!betterClass(row, side) && !isEqual(row)">{{ isEqual(row) ? 'Igual' : 'Mejor' }}</span></div>
         <span class="metric-difference" [class.advantage]="betterClass(row, side)">{{ differenceText(row, side) }}</span>
       </div>
     </ng-template>
@@ -52,7 +74,12 @@
     <section class="decision card" aria-labelledby="decision-heading">
       <div class="conclusion">
         <span class="decision-mark" [class.blue]="decision.status === 'b'" [class.neutral]="decision.status === 'equal' || decision.status === 'no-data'" aria-hidden="true">{{ decisionMark }}</span>
-        <div><span class="decision-eyebrow">RESULTADO SEGÚN TU PRIORIDAD</span><h2 id="decision-heading">{{ decisionTitle }}</h2><p class="recommendation">{{ recommendation }}</p><p class="decision-limit">Esta comparación no evalúa seguridad de aterrizaje ni potencia eléctrica.</p></div>
+        <div>
+          <span class="decision-eyebrow">RESULTADO SEGÚN TU PRIORIDAD</span>
+          <h2 id="decision-heading">{{ decisionTitle }}</h2>
+          @if (hasResults) { <p class="recommendation">{{ recommendation }}</p> }
+          <p class="decision-limit">Esta comparación no evalúa seguridad de aterrizaje ni potencia eléctrica.</p>
+        </div>
       </div>
       <div class="export-action">
         <button class="pdf-export" type="button" (click)="exportPdf()" [disabled]="!hasResults || exportingPdf" [attr.aria-busy]="exportingPdf">{{ exportingPdf ? 'Preparando PDF...' : 'Exportar resultados (.pdf)' }} <span aria-hidden="true">↓</span></button>
@@ -62,6 +89,14 @@
       </div>
     </section>
 
-    <section class="sources"><strong>Fuentes y límites</strong><p>Las regiones y metadatos topográficos se inspiran en NASA GSFC PGDA/LOLA. Los resultados son ilustrativos para demostrar el flujo de la aplicación; la integración científica queda como tarea independiente del equipo.</p><a href="https://pgda.gsfc.nasa.gov/products/78" target="_blank" rel="noreferrer">PGDA Site products ↗</a></section>
+    <section class="sources">
+      <strong>Fuentes y límites</strong>
+      <p>Efemérides descargadas de NASA/JPL Horizons. Modelo {{ horizonLabels[appliedHorizonMode] }} · paso de {{ stepMinutes }} min.</p>
+      <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noreferrer">JPL Horizons ↗</a>
+      <a href="https://pgda.gsfc.nasa.gov/products/78" target="_blank" rel="noreferrer">Regiones PGDA/LOLA ↗</a>
+      @if (appliedHorizonMode === 'lola') {
+        <a href="https://pgda.gsfc.nasa.gov/products/90" target="_blank" rel="noreferrer">Mapa regional LOLA ↗</a>
+      }
+    </section>
   </main>
 </div>

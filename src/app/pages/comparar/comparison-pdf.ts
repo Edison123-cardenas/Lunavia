@@ -1,5 +1,6 @@
 import { PDFDocument, PDFFont, PDFPage, rgb, RGB, StandardFonts } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
+import { HORIZON_LABELS } from '../../core/lunar-models';
 import { advantageText, COMPARISON_ROWS, compareMetric, comparisonConclusion, formatHours } from './comparison-presentation';
 import { ComparisonReport } from './comparison-report';
 
@@ -139,7 +140,7 @@ export async function buildComparisonPdf(report: ComparisonReport, assets: PdfRe
   const marginX = M + tileW + tileGap + 12;
   text(cover, 'MARGEN ANGULAR', marginX, 248, 8, bold, C.dim);
   text(cover, `${formatHours(report.configuration.marginDegrees)}°`, marginX, 261, 24, bold, C.gold);
-  text(cover, 'sobre el horizonte', marginX, 290, 8, regular, C.muted);
+  text(cover, HORIZON_LABELS[report.configuration.horizonMode ?? 'ideal'], marginX, 290, 8, regular, C.muted);
   const durationX = M + (tileW + tileGap) * 2 + 12;
   text(cover, 'DURACIÓN ANALIZADA', durationX, 248, 8, bold, C.dim);
   hours(cover, a.metrics.durationHours, durationX, 261, tileW - 24, bold, regular, C.cyan);
@@ -177,7 +178,7 @@ export async function buildComparisonPdf(report: ComparisonReport, assets: PdfRe
     text(cover, 'Sol y Tierra a la vez', x + 21, top + 187, 8.5, regular, C.muted);
     rightText(cover, `${formatHours(scenario.metrics.jointVisibleHours)} h`, x + cardW - 21, top + 184, 14, bold, C.violet);
   });
-  text(cover, 'Simulación educativa. Consulta el alcance y las fuentes en la página 2.', M, 744, 9, regular, C.muted);
+  text(cover, 'Consulta las fuentes y el alcance del cálculo en la página 2.', M, 744, 9, regular, C.muted);
   const timestamp = new Date(report.exportedAt).toISOString().slice(0, 16).replace('T', ' ');
   text(cover, `Generado: ${timestamp} UTC`, M, 762, 8, regular, C.dim);
   footer(cover, 1, regular, bold);
@@ -225,10 +226,12 @@ export async function buildComparisonPdf(report: ComparisonReport, assets: PdfRe
 
   box(detail, M, 675, INNER, 101, C.panel, C.border, 7);
   text(detail, 'FUENTES Y ALCANCE', M + 13, 686, 8.5, bold, C.gold);
-  paragraph(detail, `${report.model}. ${report.warning}.`, M + 13, 702, INNER - 26, 9, regular, C.muted, 12);
-  text(detail, 'Sitios y metadatos: NASA GSFC PGDA/LOLA.', M + 13, 728, 8.5, regular, C.muted);
-  text(detail, 'https://pgda.gsfc.nasa.gov/products/78', M + 13, 743, 8.5, regular, C.cyan);
-  text(detail, 'No evalúa seguridad de aterrizaje ni potencia eléctrica.', M + 13, 759, 8, regular, C.dim);
+  text(detail, report.model, M + 13, 702, 9, bold, C.white);
+  paragraph(detail, report.warning, M + 13, 715, INNER - 26, 8.5, regular, C.muted, 11);
+  report.sources.slice(0, 3).forEach((source, index) => {
+    text(detail, source, M + 13, 731 + 11 * index, 8.5, regular, C.cyan);
+  });
+  text(detail, 'Alcance exploratorio de visibilidad geométrica.', M + 13, 765, 8, regular, C.dim);
   footer(detail, 2, regular, bold);
   return doc.save();
 }

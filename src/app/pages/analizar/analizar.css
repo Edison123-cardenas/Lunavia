@@ -86,11 +86,14 @@ h1 { margin: 5px 0 6px; font-size: 32px; font-weight: 650; line-height: 1.15; le
 .timeline-heading span { display: block; margin-top: 3px; color: #acc0d7; font-size: 12px; line-height: 1.5; }
 .timeline-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; align-items: center; margin: 7px 0; color: #ffda76; font-size: 12px; }
 .earth-row { color: #75deee; }
-.cells { height: 11px; display: flex; gap: 1px; overflow: hidden; border-radius: 6px; background: #26364a; }
-.cells i { flex: 1 0 2px; background: #203147; }
+.cells { height: 11px; display: flex; overflow: hidden; border-radius: 6px; background: #26364a; }
+.cells i { flex: 1; min-width: 0; background: #203147; }
 .timeline-row:not(.earth-row) .cells i.on { background: #ffd256; }
 .earth-row .cells i.on { background: #51d4e9; }
 .disclaimer { margin: 12px 0 0; color: #9bb0c9; font-size: 11px; line-height: 1.5; text-align: right; }
+.disclaimer a { color: #83e2f0; text-underline-offset: 3px; }
+.metrics [role="alert"] { color: #ffdb85; font-size: 13px; text-align: left; }
+.terrain-note { margin: 6px 0 10px; color: #ffdb85; font-size: 12px; line-height: 1.45; }
 
 @media (max-width: 1100px) {
   .workspace { grid-template-columns: 250px minmax(0, 1fr); }
